@@ -3,7 +3,7 @@
  * ins Bild kommt. Die Animation selbst steht in style.css.
  */
 export function initReveal() {
-    const sections = document.querySelectorAll('.hero, .intro, .chapter, .statement, .method');
+    const sections = document.querySelectorAll('section');
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {

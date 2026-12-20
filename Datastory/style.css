@@ -16,22 +16,39 @@
 
 :root {
 
-  /* Farben */
-  --red-dark: #7e0c14;   /* Hero, Kapitel «heiraten» */
-  --pink-light: #f0dcdd; /* Titel, Diagrammkarten */
-  --rose: #e38e93;       /* Kapitel «Dauer der Ehe» */
-  --coral: #cc5058;      /* Kapitel «Scheidungen», Balken Frauen */
-  --brown: #2a0a06;      /* Balken Männer, Linien */
-  --ink: #111111;        /* Fliesstext auf hellem Grund */
-  --white: #fffbfb;
+  /* Farben: Werte aus Figma «Storyline v2». Die Namen bleiben gleich,
+     weil script.js die Diagrammfarben über diese Namen holt. */
+  --red-dark: #800e13;   /* Umschlag, Kapitel «Heiraten», aktives Herz */
+  --pink-light: #f0dede; /* Brief, Lisa, Diagrammkarten */
+  --rose: #e38e94;       /* Diagramm Alter Erstheirat, Scheidungen */
+  --coral: #c94953;      /* Stephan, Scheidungen; etwas dunkler als Figma (#cc535c), damit weisse Schrift genug Kontrast hat */
+  --brown: #250902;      /* Zeitreise 1975, Balken Männer, Fliesstext auf hellem Grund */
+  --white: #ffffff;
+  --cream: #fbf5ec;      /* Crèmeweiss: helle Flächen, Papier von Zettel und Polaroid */
+
+  /* Orientierung (Pillen oben rechts) */
+  --pill-bg: rgba(255, 255, 255, 0.85);
+  --pill-shadow: 0 4px 12px rgba(38, 5, 5, 0.15);
 
   /* Schriften */
   --font-text: "Montserrat", sans-serif;
   --font-title: "MonteCarlo", sans-serif;
 
+  /* Textstile aus Figma («Story/...»). Die Grösse schrumpft auf kleinen
+     Bildschirmen mit clamp(min, bevorzugt, max); der Maximalwert ist der
+     Figma-Wert bei 1512 px Breite. */
+  --size-title: clamp(3.5rem, 7.3vw, 6.875rem);      /* Titel Schrift 110 */
+  --size-number: clamp(5rem, 11.9vw, 11.25rem);      /* Kennzahl 180 */
+  --size-statement: clamp(2.5rem, 5.8vw, 5.5rem);    /* Kernaussage 88 */
+  --size-subtitle: clamp(1.75rem, 2.9vw, 2.75rem);   /* Zwischentitel 44 */
+  --size-lead: clamp(1.25rem, 2.1vw, 2rem);          /* Lead 32 */
+  --size-body: clamp(1.1rem, 1.7vw, 1.625rem);       /* Fliesstext 26 */
+  --size-small: 1.125rem;                            /* Klein 18 */
+  --size-meta: 0.875rem;                             /* 14 px: Quellen, Achsen, Labels */
+
   /* Layout */
-  --shell: 64rem;
-  --radius: 0.9rem;
+  --shell: 85rem;        /* 1360 px: Inhaltsbreite wie im Figma (1512 px minus Ränder) */
+  --radius: 16px;        /* Ecken der Diagrammkarten */
   --gap: clamp(1.5rem, 5vw, 3.5rem);
   /* Innenabstand oben/unten: richtet sich nach der Fensterhöhe, damit der
      Inhalt auch auf niedrigen Bildschirmen in einen Screen passt */
@@ -44,8 +61,8 @@
 
 body {
   margin: 0;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--cream);
+  color: var(--brown);
   font-family: var(--font-text);
   font-size: 1rem;
   line-height: 1.55;
@@ -57,8 +74,7 @@ html {
   scroll-snap-type: y mandatory;
 }
 
-.hero,
-.intro,
+.cover,
 .chapter,
 .statement,
 .method {
@@ -70,11 +86,99 @@ html {
   scroll-snap-align: end;
 }
 
+/* Figma «Story/Titel Schrift 110» */
 .chapter-title {
   font-family: var(--font-title);
-  font-size: 5rem;
+  font-size: var(--size-title);
   font-weight: 400;
+  line-height: 1;
   margin: 1rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   Orientierung: fixe Leiste oben rechts (Kapitel-Label + 6 Herzen).
+   Die Logik steht in orientierung.js.
+   -------------------------------------------------------------------------- */
+
+.orientierung {
+  position: fixed;
+  top: 30px;
+  right: 32px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;               /* ausgeblendet, solange kein Kapitel aktiv ist */
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.orientierung.ist-sichtbar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Beide Teile sind weisse «Pillen» mit Schatten */
+.orientierung-label,
+.orientierung-herzen {
+  background: var(--pill-bg);
+  border-radius: 999px;
+  box-shadow: var(--pill-shadow);
+}
+
+.orientierung-label {
+  padding: 10px 14px;
+  font: 700 var(--size-meta)/normal var(--font-text);
+  color: var(--red-dark);
+  white-space: nowrap;
+}
+
+.orientierung-herzen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+/* Herz: 20 px, das aktuelle Kapitel 28 px */
+.orientierung-herzen img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.orientierung-herzen img.ist-aktiv {
+  width: 28px;
+  height: 28px;
+  animation: herzschlag 0.7s ease;   /* schlägt einmal, wenn ein neues Kapitel beginnt */
+}
+
+@keyframes herzschlag {
+  30% { transform: scale(1.35); }
+  60% { transform: scale(0.95); }
+}
+
+/* Herzen sind Links: Klick springt zum Kapitel */
+.herz-link {
+  display: block;
+  line-height: 0;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.herz-link:hover {
+  transform: scale(1.2);
+}
+
+.herz-link:focus-visible {
+  outline: 2px solid var(--red-dark);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .orientierung { top: 12px; right: 12px; gap: 6px; }
+  .orientierung-label { display: none; }
+  .orientierung-herzen { gap: 6px; padding: 8px 12px; }
 }
 
 /* Begrenzte Inhaltsbreite, zentriert */
@@ -89,8 +193,7 @@ html {
    damit nichts hinter der Browserleiste verschwindet. min-height statt
    height: Ist der Inhalt höher als der Screen, wächst der Abschnitt mit,
    statt abgeschnitten zu werden. */
-.hero,
-.intro,
+.cover,
 .chapter,
 .statement,
 .method {
@@ -102,71 +205,19 @@ html {
 
 
 /* --------------------------------------------------------------------------
-   1 · Hero
+   Titel im Brief (Figma 0.2)
    -------------------------------------------------------------------------- */
 
-.hero {
-  background: var(--red-dark);
-  color: var(--white);
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--gap);
-  align-items: center;
-  padding-block: var(--section-space);
-}
-
-.hero h1 {
-  max-width: 14ch;
-  margin: 0;
-  font-size: clamp(2.25rem, 6vw, 4rem);
-  font-weight: 800;
-  line-height: 1.1;
+.story-title {
+  font-family: var(--font-title);
+  font-size: var(--size-title);     /* Figma «Story/Titel Schrift 110» */
+  font-weight: 400;
+  line-height: 1;
 }
 
 /* --------------------------------------------------------------------------
-   2 · Titel
+   Figuren (Illustrationen von Stephan und Lisa)
    -------------------------------------------------------------------------- */
-
-.intro {
-  padding-block: var(--section-space);
-  background: var(--pink-light);
-  color: var(--red-dark);
-}
-
-.story-title {
-  margin-bottom: 0.75rem;
-  font-family: var(--font-title);
-  font-size: clamp(2.25rem, 6vw, 3.75rem);
-  line-height: 1.1;
-}
-
-/* Figuren stehen unten auf der Kante: kein Abstand nach unten,
-   Inhalt füllt die ganze Höhe des Abschnitts */
-.intro {
-  align-items: stretch;
-  padding-bottom: 0;
-}
-
-/* Drei Spalten: Figur | Titel | Figur */
-.intro-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: end;
-  gap: var(--gap);
-  width: 100%;
-  max-width: none;
-}
-
-.intro-text {
-  align-self: center;
-}
-
-.intro-text span {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-}
 
 /* Figuren: drei Viertel der Bildschirmhöhe */
 .character {
@@ -178,47 +229,12 @@ html {
   object-position: left bottom;
 }
 
-/* Rechte Figur an den rechten Rand */
-.lisa {
-  justify-self: end;
-  object-position: right bottom;
-  transform: scale(0.75);
-  transform-origin: right bottom;
-}
-
 /* --------------------------------------------------------------------------
    Kapitel: gemeinsame Bausteine
    -------------------------------------------------------------------------- */
 
 .chapter {
   padding-block: var(--section-space);
-}
-
-/* Titel über dem Diagramm */
-.chapter-visual {
-  margin: 0 0 1rem;
-  font-weight: 400;
-  line-height: 1;
-}
-
-/* Frage über der Liste: fette Montserrat */
-.chapter-text h3 {
-  margin: 0 0 1.5rem;
-  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-  line-height: 1.2;
-}
-
-/* Liste der Gründe */
-.reasons {
-  display: grid;
-  gap: 1.5rem;
-  max-width: 34rem;
-  margin: 0;
-  padding-left: 1.1rem;
-}
-
-.reasons strong {
-  font-weight: 700;
 }
 
 /* Diagramm und Text nebeneinander (Diagramm breiter) */
@@ -234,33 +250,79 @@ html {
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 }
 
-/* Diagramm oben, Text darunter (Kapitel «Alter Erstheirat») */
-.chapter-stack {
-  max-width: 44rem;
-}
-
 .chapter-text p {
   max-width: 34rem;
+  font-size: var(--size-body);      /* Figma «Story/Fliesstext 26» */
+  line-height: 1.5;
 }
 
 .chapter-text p:last-child {
   margin-bottom: 0;
 }
 
-.note {
+.chapter-text .note {
   padding-left: 1rem;
-  border-left: 3px solid currentColor;
-  font-size: 0.9rem;
-  opacity: 0.9;
+  border-left: 4px solid currentColor;
+  font-size: var(--size-small);     /* Figma «Story/Klein 18» */
 }
 
 /* Diagrammkarte: abgerundete hellrosa Fläche wie im Figma */
 .chart-card {
   min-width: 0;
   margin: 0;
-  padding: clamp(1rem, 2.5vw, 1.5rem);
+  padding: clamp(1rem, 2.6vw, 2.5rem);
   border-radius: var(--radius);
   background: var(--pink-light);
+  color: var(--red-dark);
+}
+
+/* Kopf der Karte: Titel, Legende, Einheit */
+.chart-head {
+  margin-bottom: 1rem;
+}
+
+.chart-name,
+.slider-title {
+  margin: 0;
+  font-size: var(--size-body);
+  font-weight: 700;
+}
+
+/* Legende: farbiger Punkt + Text, nebeneinander */
+.chart-legend {
+  display: flex;
+  gap: 24px;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-men { background: var(--brown); }
+.legend-women { background: var(--coral); }
+
+/* «Jahre» über der y-Achse */
+.chart-unit {
+  margin: 0.75rem 0 0;
+  font-size: var(--size-meta);
+}
+
+/* «Quelle: BFS, BEVNAT» unten in der Karte */
+.chart-source {
+  margin-top: 1rem;
+  font-size: var(--size-meta);
 }
 
 /* Chart.js liest die Höhe aus diesem Container (maintainAspectRatio: false).
@@ -268,7 +330,7 @@ html {
 .chart-box {
   position: relative;
   width: 100%;
-  height: clamp(15rem, 50svh, 26rem);
+  height: clamp(15rem, 52svh, 31rem); /* Figma: rund 500 px */
 }
 
 /* --------------------------------------------------------------------------
@@ -284,13 +346,8 @@ html {
   color: var(--red-dark);
 }
 
-.slider-title {
-  margin: 0;
-  font-weight: 600;
-}
-
 .slider-count {
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -303,14 +360,15 @@ html {
 }
 
 .slider-btn {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 40px;
+  height: 40px;
   border: 0;
   border-radius: 50%;
   background: var(--red-dark);
   color: var(--white);
   font: inherit;
-  font-size: 1.4rem;
+  font-size: 22px;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
 }
@@ -348,10 +406,6 @@ html {
   min-width: 0;
 }
 
-.chapter-stack .chart-card {
-  margin-bottom: 1.5rem;
-}
-
 /* --------------------------------------------------------------------------
    Kapitel: Farbvarianten
    -------------------------------------------------------------------------- */
@@ -362,11 +416,20 @@ html {
 }
 
 .chapter-light {
-  background: var(--white);
+  background: var(--cream);
+  color: var(--brown);
 }
 
 .chapter-rose {
   background: var(--rose);
+  color: var(--brown);
+}
+
+/* Auf hellem Grund sind Titel und Randnotiz dunkelrot (Figma 1.6 und 5.2) */
+.chapter-light .chapter-title,
+.chapter-rose .chapter-title,
+.chapter-light .note {
+  color: var(--red-dark);
 }
 
 .chapter-coral {
@@ -376,7 +439,7 @@ html {
 
 /* Im korallroten Kapitel ist die Karte im Figma weiss */
 .chapter-coral .chart-card {
-  background: var(--white);
+  background: var(--cream);
 }
 
 /* --------------------------------------------------------------------------
@@ -388,15 +451,690 @@ html {
 }
 
 .statement p {
-  max-width: 22ch;
   margin: 0;
-  font-size: clamp(1.9rem, 5vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.15;
 }
 
-.statement span {
-  color: var(--coral);
+/* 1.7: dunkelroter Grund wie die Kapitel-Bildschirme.
+   Oben die Aussage (Lead-Schrift, Zahl gross in der Titelschrift),
+   darunter eine Achse mit dem Heiratsalter damals und heute. */
+.statement-zeit {
+  background: var(--red-dark);
+  color: var(--white);
+  text-align: center;
+}
+
+.statement-zeit .statement-klein {
+  font-size: var(--size-lead);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.statement-zeit .statement-gross {
+  margin: 0.5rem 0;
+  font-family: var(--font-title);
+  font-size: var(--size-number);   /* Figma «Kennzahl 180» */
+  font-weight: 400;
+  line-height: 1;
+  color: var(--rose);
+}
+
+/* Altersachse: zwei Zeilen (Frauen, Männer) */
+.altersachse {
+  width: min(56rem, 100%);
+  margin: clamp(2.5rem, 7vh, 5rem) auto 0;
+  text-align: left;
+}
+
+.achse-zeile {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 6rem;
+}
+
+.achse-name {
+  font-size: var(--size-small);
+  font-weight: 700;
+  color: var(--pink-light);
+}
+
+.achse {
+  --von: 0%;                      /* Startwerte; script.js überschreibt sie pro Zeile */
+  --bis: 0%;
+  position: relative;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Strecke zwischen damals und heute: wächst beim Sichtbarwerden */
+.achse-strecke {
+  position: absolute;
+  top: -1px;
+  left: var(--von);
+  width: calc(var(--bis) - var(--von));
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rose);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.4s ease 0.4s;
+}
+
+.statement.is-visible .achse-strecke {
+  transform: scaleX(1);
+}
+
+/* Punkte mit Jahr und Alter darunter */
+.achse-punkt {
+  position: absolute;
+  top: 0;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  font-size: var(--size-small);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.achse-punkt::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.achse-damals {
+  left: var(--von);
+  padding-top: 2.4rem;            /* Text unter dem Punkt */
+  translate: -50% -1.4rem;
+  color: var(--pink-light);       /* damals etwas zurückhaltender als heute */
+}
+
+.achse-heute {
+  left: var(--bis);
+  padding-top: 2.4rem;
+  translate: -50% -1.4rem;
+}
+
+.achse-punkt::before {
+  position: absolute;
+  top: calc(1.4rem - 8px);
+}
+
+.achse-heute::before {
+  background: var(--coral);
+  box-shadow: 0 0 0 3px var(--white);
+}
+
+.achse-punkt b {
+  font-weight: 700;
+}
+
+.achse-punkt b {
+  font-size: var(--size-small);
+}
+
+/* Alter gross unter dem Jahr */
+.achse-punkt span {
+  font-size: var(--size-lead);
+  font-weight: 700;
+}
+
+.altersachse .source-line {
+  margin: 2rem 0 0;
+  font-size: var(--size-meta);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--pink-light);
+}
+
+/* --------------------------------------------------------------------------
+   Umschlag und Brief (Figma 0.1 und 0.2)
+   -------------------------------------------------------------------------- */
+
+.cover {
+  background: var(--red-dark);
+  color: var(--white);
+  text-align: center;
+  padding-block: var(--section-space);
+}
+
+.cover-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Der geschlossene Umschlag ist ein Button: ohne Rahmen und Hintergrund */
+.umschlag-zu {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.umschlag-zu svg {
+  display: block;
+  width: min(700px, 85vw);
+  height: auto;
+  max-height: 55svh;
+}
+
+/* Geschlossener Umschlag schwebt leicht: lädt zum Klicken ein */
+.umschlag-zu svg {
+  animation: schweben 3s ease-in-out infinite;
+}
+
+.umschlag-zu.ist-offen svg {
+  animation: none;
+}
+
+@keyframes schweben {
+  50% { transform: translateY(-12px); }
+}
+
+.umschlag-zu:focus-visible {
+  outline: 3px solid var(--pink-light);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+/* Klappe: klappt beim Öffnen nach oben weg, das Siegel verschwindet.
+   transform-box: fill-box bezieht den Drehpunkt auf die Klappe selbst. */
+.umschlag-zu #Klappe,
+.umschlag-zu #Klappe-Schatten {
+  transform-box: fill-box;
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+
+.umschlag-zu #Siegel {
+  transition: opacity 0.3s ease;
+}
+
+.umschlag-zu.ist-offen #Klappe,
+.umschlag-zu.ist-offen #Klappe-Schatten {
+  transform: scaleY(0);
+}
+
+.umschlag-zu.ist-offen #Siegel {
+  opacity: 0;
+}
+
+.cover-title {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-title);
+  font-size: var(--size-title);
+  line-height: 1;
+}
+
+.cover-hint {
+  margin: 3rem 0 0;
+  font-size: var(--size-body);
+  color: var(--pink-light);
+}
+
+/* 0.2: hellrosa, dunkelroter Titel */
+.cover-letter {
+  background: var(--pink-light);
+  color: var(--brown);
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.cover-letter .story-title {
+  margin: 0;
+  color: var(--red-dark);
+}
+
+.story-quelle {
+  margin: 0.5rem 0 0;
+  font-size: var(--size-meta);
+}
+
+.story-subtitle {
+  margin: 1rem 0 0;
+  font-size: var(--size-body);
+  max-width: 56ch;
+  margin-inline: auto;
+  line-height: 1.4;
+}
+
+/* Offener Umschlag: drei Ebenen übereinander (Rückseite, Zettel, Vordertasche) */
+.umschlag-offen {
+  position: relative;
+  width: min(792px, 90vw, 70svh);
+  aspect-ratio: 792 / 782;
+  margin-top: -2rem;
+}
+
+.umschlag-ebene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Position des Zettels im Umschlag (aus Figma: 124/145 px bei 792 px Breite) */
+.zettel-im-umschlag {
+  position: absolute;
+  left: 15.7%;
+  top: 18.5%;
+  width: 69%;
+  rotate: 2deg;
+}
+
+/* Beim Einblenden gleitet der Zettel aus dem Umschlag nach oben */
+.reveal .zettel-im-umschlag {
+  translate: 0 35%;
+  transition: translate 1.2s ease 0.6s;
+}
+
+.reveal.is-visible .zettel-im-umschlag {
+  translate: none;
+}
+
+/* --------------------------------------------------------------------------
+   Zettel «Willst du mich heiraten?» (0.2, 2.1, 6.1)
+   Alle Grössen in cqw (Prozent der Zettelbreite), damit der Zettel
+   überall gleich aussieht, egal wie breit er ist.
+   -------------------------------------------------------------------------- */
+
+.zettel {
+  container-type: inline-size;
+}
+
+.zettel-papier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6.5cqw;
+  aspect-ratio: 816 / 528;
+  padding: 8cqw 9cqw;
+  border-radius: 0.9cqw;
+  background: var(--cream);
+  box-shadow: 0 2.6cqw 3cqw rgba(38, 5, 5, 0.25);
+}
+
+.zettel-frage {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 12.3cqw;
+  line-height: 1;
+  color: var(--red-dark);
+  white-space: nowrap;
+}
+
+.zettel-optionen {
+  display: flex;
+  gap: 6.5cqw;
+}
+
+.zettel-option {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 4.4cqw/1 var(--font-text);
+  color: var(--brown);
+}
+
+button.zettel-option {
+  cursor: pointer;
+}
+
+button.zettel-option:hover .kaestchen {
+  background: rgba(204, 83, 92, 0.15);
+}
+
+button.zettel-option:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+/* Kästchen; angekreuzt mit dem Häkchen aus Figma (img/haken.svg) */
+.kaestchen {
+  position: relative;
+  flex: none;
+  width: 1.33em;
+  height: 1.33em;
+  border: 0.1em solid var(--brown);
+  border-radius: 0.13em;
+}
+
+.kaestchen.ist-angekreuzt::after {
+  content: "";
+  position: absolute;
+  left: -0.15em;
+  top: -0.42em;
+  width: 1.45em;
+  height: 1.33em;
+  background: url("img/haken.svg") center / contain no-repeat;
+}
+
+/* 2.1 Die Frage */
+.question-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  text-align: center;
+}
+
+.question .subtitle {
+  margin: 0;
+  color: var(--red-dark);
+}
+
+.zettel-frage-gross {
+  width: min(816px, 90vw, 95svh);
+  rotate: 2deg;
+}
+
+.question-hint {
+  margin: 0;
+  font-size: var(--size-body);
+}
+
+/* 2.2 Deine Antwort: drei Karten nebeneinander */
+.answers-inner {
+  text-align: center;
+}
+
+.answer-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 3rem 0;
+  text-align: left;
+}
+
+.answer-card {
+  flex: 0 1 420px;
+  padding: 40px;
+  border-radius: var(--radius);
+  background: var(--pink-light);
+  color: var(--brown);
+}
+
+.answer-card p {
+  margin: 0;
+  font-size: var(--size-body);
+  line-height: 1.5;
+}
+
+.answer-card .answer-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  font-size: var(--size-lead);
+  font-weight: 700;
+  color: var(--red-dark);
+}
+
+.answer-label .kaestchen {
+  font-size: 30px;
+  border-width: 3px;
+}
+
+/* 6.1 Offenes Ende: Zettel mit gespeicherter Antwort */
+.zettel-ende {
+  width: min(700px, 100%);
+  margin-bottom: 2.5rem;
+  rotate: -3deg;
+}
+
+/* --------------------------------------------------------------------------
+   Szenen mit Figuren (Figma 1.1 bis 1.8, 3.1, 4.1, 5.1)
+   Text und Figur nebeneinander; die Figuren stehen auf der unteren Kante.
+   -------------------------------------------------------------------------- */
+
+.scene {
+  padding-bottom: 0;        /* Figuren stehen ganz unten */
+  align-items: stretch;     /* Inhalt füllt die ganze Höhe */
+  overflow: hidden;         /* einfliegende Figuren erzeugen keinen Scrollbalken */
+}
+
+/* Zwei Spalten: Text | Figur (oder umgekehrt, je nach Reihenfolge im HTML) */
+.scene-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: end;
+}
+
+/* Drei Spalten: Figur | Text | Figur (Figma 1.3 und 5.1) */
+.scene-grid-3 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+/* Polaroid-Szene (1.5): Bild nicht unten, sondern mittig */
+.scene-centered {
+  padding-bottom: var(--section-space);
+}
+
+.scene-centered .scene-grid {
+  align-items: center;
+}
+
+.scene-text {
+  align-self: center;
+  padding-bottom: var(--section-space);
+}
+
+/* 1.8: Text exakt in der Höhenmitte (ohne Abstände oben/unten am ersten/letzten Absatz) */
+.scene-text-mitte > :first-child { margin-top: 0; }
+.scene-text-mitte > :last-child { margin-bottom: 0; }
+
+/* Normaler Absatz in Szenen: Figma «Story/Fliesstext 26» */
+.scene-text > p:not([class]) {
+  font-size: var(--size-body);
+  line-height: 1.5;
+}
+
+.scene-text-center {
+  text-align: center;
+}
+
+.scene-text > :first-child {
+  margin-top: 0;
+}
+
+/* Figuren in Szenen: 85 % der Bildschirmhöhe, rechte Figur am rechten Rand */
+.scene .character {
+  height: min(85svh, 900px);
+}
+
+.scene .figure-right {
+  justify-self: end;
+  object-position: right bottom;
+}
+
+.scene .figure-small {
+  height: min(65svh, 700px);
+}
+
+/* Textstile aus Figma */
+.lead {
+  font-size: var(--size-lead);      /* Story/Lead 32 */
+  line-height: 1.4;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  font-size: var(--size-subtitle);  /* Story/Zwischentitel 44 */
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.statement-text {
+  margin: 0;
+  font-size: var(--size-statement); /* Story/Kernaussage 88 */
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--red-dark);
+}
+
+.source-line {
+  font-size: var(--size-meta);
+  line-height: 1.5;
+}
+
+/* Kennzahlen (1.4 und 1.5): grosse Zahl, darunter der Name */
+.kennzahlen {
+  display: flex;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-bottom: clamp(2rem, 8vh, 6rem);
+}
+
+.kennzahl {
+  margin: 0;
+}
+
+.kennzahl strong {
+  display: block;
+  font-size: var(--size-number);    /* Story/Kennzahl 180 */
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kennzahl span {
+  font-size: var(--size-lead);
+  font-weight: 700;
+  color: var(--rose);
+}
+
+/* Hintergründe der Szenen */
+.chapter-pink {
+  background: var(--pink-light);
+  color: var(--brown);
+}
+
+.chapter-brown {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.chapter-pink .chapter-title,
+.chapter-pink .subtitle,
+.chapter-light .subtitle,
+.chapter-rose .subtitle {
+  color: var(--red-dark);
+}
+
+.chapter-brown .chapter-title {
+  color: var(--rose);
+}
+
+/* Polaroid (1.5): helles Papier, leicht gedreht, mit Klebestreifen */
+.polaroid {
+  position: relative;
+  justify-self: center;
+  width: min(500px, 100%);
+  margin: 0;
+  padding: 30px 30px 0;
+  border-radius: 6px;
+  background: var(--cream);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  rotate: 4deg;
+}
+
+/* Klebestreifen oben */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 150px;
+  height: 40px;
+  translate: -50% 0;
+  rotate: -10deg;
+  background: rgba(243, 230, 200, 0.75);
+}
+
+.polaroid-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.polaroid-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 440 / 470;
+  object-fit: cover;
+}
+
+/* Vergilbung und dunkle Ränder (Vignette) über dem Foto */
+/* stephan_lisa_retro.svg ist im SVG bereits um 4° gedreht.
+   Das Polaroid dreht sich selbst, darum hier um -4° zurückdrehen
+   und so verschieben, dass das Foto genau den Rahmen füllt. */
+.polaroid-photo img.retro {
+  position: absolute;
+  top: 0;
+  left: calc(-32.7855 / 440 * 100%);
+  width: calc(472 / 440 * 100%);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 472 / 500;
+  object-fit: fill;
+  transform-origin: calc(32.7855 / 472 * 100%) 0;
+  rotate: -4deg;
+  scale: 1.01;
+}
+
+.polaroid-photo:has(img.retro) {
+  aspect-ratio: 440 / 470;
+}
+
+.polaroid-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(51, 26, 5, 0) 55%, rgba(51, 26, 5, 0.45) 100%),
+    rgba(201, 138, 61, 0.1);
+  mix-blend-mode: multiply;
+}
+
+.polaroid figcaption {
+  padding: 12px 0 20px;
+  font-family: var(--font-title);
+  font-size: var(--size-subtitle);
+  text-align: center;
+  color: var(--brown);
+}
+
+/* Halbe Figuren (5.1): zeigt nur die linke bzw. rechte Hälfte von
+   divorced_couple.svg. Das Bild ist doppelt so breit wie der Ausschnitt. */
+.half-figure {
+  height: min(80svh, 800px);
+  aspect-ratio: 272 / 800;
+  overflow: hidden;
+}
+
+.half-figure img {
+  display: block;
+  width: 196%;
+  height: 100%;
+  max-width: none;
+}
+
+.half-right {
+  justify-self: end;
+}
+
+.half-right img {
+  margin-left: -96%;
 }
 
 /* --------------------------------------------------------------------------
@@ -405,45 +1143,83 @@ html {
 
 .method {
   padding-block: var(--section-space);
-  background: var(--pink-light);
+  background: var(--cream);       /* crèmeweiss: hebt sich von 6.1 (hellrosa) und dem Footer ab */
   color: var(--red-dark);
 }
 
-.method h2 {
-  margin-bottom: 2rem;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 800;
+.method .chapter-title {
+  margin: 0 0 3rem;
 }
 
+/* Drei Spalten mit Überschrift in Grossbuchstaben (Figma 7.1) */
 .method-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  gap: 64px;
 }
 
-.method-grid p {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.method-grid strong {
-  font-size: 0.8rem;
+.method-label {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+.method-grid p:not(.method-label) {
+  margin: 0;
+  font-size: var(--size-body);      /* Figma «Story/Fliesstext 26» */
+  line-height: 1.5;
+}
+
 .footer {
-  padding-block: 1.75rem;
+  padding-block: clamp(3rem, 8vh, 5rem);
   background: var(--red-dark);
   color: var(--pink-light);
-  font-size: 0.8rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: var(--white);
+  text-underline-offset: 3px;
+}
+
+.footer-name {
+  font-family: var(--font-title);
+  font-size: var(--size-subtitle);
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.footer-label {
+  margin-bottom: 0.4rem !important;
+  font-size: var(--size-meta);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink-light);
+}
+
+/* Statuszeile «Daten aus der Datenbank.»: klein und dezent */
+.status {
+  margin: 0;
+  font-size: var(--size-meta);
 }
 
 .footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .footer-inner { grid-template-columns: 1fr; }
 }
 
 /* --------------------------------------------------------------------------
@@ -451,6 +1227,51 @@ html {
    -------------------------------------------------------------------------- */
 
 @media (max-width: 800px) {
+  /* Szenen: Text oben, Figur(en) darunter */
+  .scene-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scene-grid .scene-text {
+    order: -1;
+    grid-column: 1 / -1;
+    padding-top: 3rem;
+    padding-bottom: 0;
+  }
+
+  .scene .character,
+  .scene .figure-small,
+  .half-figure {
+    height: 50svh;
+    justify-self: center;
+  }
+
+  .kennzahlen {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Antwortkarten untereinander */
+  .answer-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .answer-card {
+    flex: none;
+    width: 100%;
+    padding: 24px;
+  }
+
+  /* Polaroid mit Abstand zum Text darüber */
+  .polaroid {
+    width: 85%;
+    margin-top: 3rem;
+  }
+
   /* Alles untereinander; Text kommt nach dem Diagramm */
   .chapter-grid,
   .chapter-grid-reverse {
@@ -501,11 +1322,75 @@ html {
   transition-delay: 0.4s;
 }
 
+/* Figuren gleiten von der Seite ins Bild (Figma 1.1 bis 1.3) */
+.reveal > .shell > .from-left {
+  translate: -40vw 0;
+  transition-duration: 1.2s;
+}
+
+.reveal > .shell > .from-right {
+  translate: 40vw 0;
+  transition-duration: 1.2s;
+}
+
+/* Figuren rücken auseinander (Figma 5.1): starten näher an der Mitte */
+.reveal > .shell > .move-left {
+  translate: 12vw 0;
+  transition-duration: 1.6s;
+}
+
+.reveal > .shell > .move-right {
+  translate: -12vw 0;
+  transition-duration: 1.6s;
+}
+
+/* Im Bild: Figuren an ihrem Platz. Diese Regel muss nach den vier Startpositionen
+   stehen, sonst bleiben die Figuren verschoben. */
+.reveal.is-visible > .shell > .from-left,
+.reveal.is-visible > .shell > .from-right,
+.reveal.is-visible > .shell > .move-left,
+.reveal.is-visible > .shell > .move-right {
+  translate: none;
+}
+
+/* Polaroid fällt gedreht ins Bild, Farben verblassen zu Retro (Figma 1.5) */
+.reveal > .shell > .polaroid {
+  translate: 0 -6rem;
+  rotate: -8deg;
+  transition: opacity 0.8s ease, translate 1s ease, rotate 1s ease;
+}
+
+.reveal.is-visible > .shell > .polaroid {
+  rotate: 4deg;
+  translate: none;
+}
+
+.polaroid-photo img {
+  filter: saturate(1.4);
+  transition: filter 2.5s ease 0.8s;
+}
+
+.reveal.is-visible .polaroid-photo img {
+  filter: saturate(0.75) sepia(0.25);
+}
+
 /* Wer im System «Bewegung reduzieren» eingestellt hat, sieht alles sofort */
 @media (prefers-reduced-motion: reduce) {
-  .reveal > .shell > * {
+  .umschlag-zu svg,
+  .orientierung-herzen img.ist-aktiv {
+    animation: none;
+  }
+
+  .reveal > .shell > *,
+  .reveal > .shell > .polaroid,
+  .polaroid-photo img {
     opacity: 1;
     translate: none;
     transition: none;
   }
+}
+
+/* 5.1: Hinweis unter der Kernaussage in Dunkelrot (wie im Figma) */
+.chapter-pink .source-line {
+  color: var(--red-dark);
 }

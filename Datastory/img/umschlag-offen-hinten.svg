@@ -1,0 +1,29 @@
+<svg width="792" height="782" viewBox="0 0 792 782" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g id="0.2 &#194;&#183; Brief offen" clip-path="url(#clip0_138_3)">
+<g id="umschlag_offen &#194;&#183; R&#195;&#188;ckseite">
+<path id="Schatten" opacity="0.12" d="M396 799.2C560.625 799.2 694.08 791.678 694.08 782.4C694.08 773.122 560.625 765.6 396 765.6C231.375 765.6 97.9199 773.122 97.9199 782.4C97.9199 791.678 231.375 799.2 396 799.2Z" fill="#250902"/>
+<path id="Klappe-offen" d="M76.8 350.4L379.2 91.2C390.4 81.6 401.6 81.6 412.8 91.2L715.2 350.4H76.8Z" fill="#F1D4C9"/>
+<path id="Vector" opacity="0.22" d="M120 348L384 132C392 125.6 400 125.6 408 132L672 348H120Z" fill="white"/>
+<g id="Clip path group">
+<mask id="mask0_138_3" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="72" y="348" width="648" height="408">
+<g id="c2">
+<path id="Vector_2" d="M698.4 348H93.6C81.6706 348 72 357.671 72 369.6V734.4C72 746.329 81.6706 756 93.6 756H698.4C710.329 756 720 746.329 720 734.4V369.6C720 357.671 710.329 348 698.4 348Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_138_3)">
+<g id="Group">
+<path id="Innenseite" d="M720 348H72V756H720V348Z" fill="#D99E93"/>
+<path id="Vector_3" d="M720 348H72V379.2H720V348Z" fill="#C9877C"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_138_3">
+<rect width="1512" height="982" fill="white" transform="translate(-360 -200)"/>
+</clipPath>
+</defs>
+</svg>

@@ -23,8 +23,15 @@ export function initSlider(sliderElement) {
         nextButton.disabled = index === slides.length - 1;
     }
 
-    prevButton.addEventListener('click', () => showSlide(currentSlide - 1));
-    nextButton.addEventListener('click', () => showSlide(currentSlide + 1));
+    // Nach einem Klick melden, welche Slide jetzt sichtbar ist
+    // (script.js spielt dann die Animation des Diagramms ab)
+    function wechsle(index) {
+        showSlide(index);
+        sliderElement.dispatchEvent(new CustomEvent('slidewechsel', { detail: { slide: slides[index] } }));
+    }
+
+    prevButton.addEventListener('click', () => wechsle(currentSlide - 1));
+    nextButton.addEventListener('click', () => wechsle(currentSlide + 1));
 
     showSlide(0);
 }

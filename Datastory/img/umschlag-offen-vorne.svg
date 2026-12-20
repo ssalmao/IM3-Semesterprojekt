@@ -1,0 +1,31 @@
+<svg width="792" height="782" viewBox="0 0 792 782" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g id="0.2 &#194;&#183; Brief offen" clip-path="url(#clip0_138_3)">
+<g id="umschlag_offen &#194;&#183; Vordertasche">
+<g id="Clip path group">
+<mask id="mask0_138_3" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="72" y="348" width="648" height="408">
+<g id="c2">
+<path id="Vector" d="M698.4 348H93.6C81.6706 348 72 357.671 72 369.6V734.4C72 746.329 81.6706 756 93.6 756H698.4C710.329 756 720 746.329 720 734.4V369.6C720 357.671 710.329 348 698.4 348Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_138_3)">
+<g id="Group">
+<g id="Vordertasche">
+<path id="Vector_2" d="M72 348L386.4 558C392.8 562.8 394.4 568.4 391.2 574.8L72 756V348Z" fill="#ECC8BC"/>
+<path id="Vector_3" d="M720 348L405.6 558C399.2 562.8 397.6 568.4 400.8 574.8L720 756V348Z" fill="#ECC8BC"/>
+<path id="Vector_4" d="M72 756L384 539.76C392 526.16 400 526.16 408 539.76L720 756H72Z" fill="#F1D4C9"/>
+<path id="Vector_5" opacity="0.18" d="M72 763.2L384 546.96C392 533.36 400 533.36 408 546.96L720 763.2H72Z" fill="white"/>
+</g>
+<path id="Vector_6" opacity="0.05" d="M720 746.4H72V756H720V746.4Z" fill="#250902"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_138_3">
+<rect width="1512" height="982" fill="white" transform="translate(-360 -200)"/>
+</clipPath>
+</defs>
+</svg>
