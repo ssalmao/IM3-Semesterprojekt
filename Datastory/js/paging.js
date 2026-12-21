@@ -12,10 +12,59 @@ import { prefersReducedMotion } from './utils.js';
 
 const LOCK_MS = 900; // so lange dauert ein Seitenwechsel
 const IDLE_MS = 200; // so lange muss das Trackpad ruhig sein, bis der nächste Wechsel geht
+const FADE_MS = 250; // so lange dauert das überblenden (gleich wie in style.css)
+
+// Herzregen: die Seite füllt sich mit Herzen, dahinter wechselt der Abschnitt.
+// Danach fliegen die Herzen weg (verliebt) oder zerbrechen (gebrochen).
+const HERZ_SVG =
+    '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 24.23C11.85 22.08 2.15 16.69 2.15 10.77C2.15 5.92 6.46 3.23 10.23 4.31C12.38 4.85 13.46 6.46 14 8.08C14.54 6.46 15.62 4.85 17.77 4.31C21.54 3.23 25.85 5.92 25.85 10.77C25.85 16.69 16.15 22.08 14 24.23Z" fill="currentColor"/></svg>';
+const HERZ_FARBEN = ['var(--red-dark)', 'var(--coral)', 'var(--rose)', 'var(--pink-light)'];
+const HERZREGEN_MS = 2800; // so lange dauert der ganze Herzregen
+
+function herzRegen(springen, gebrochen) {
+  const regen = document.createElement('div');
+  regen.className = 'herzregen';
+
+  for (let i = 0; i < 120; i++) {
+    const herz = document.createElement('span');
+    herz.className = 'herzregen-herz';
+    // zwei Hälften: links und rechts vom Riss
+    herz.innerHTML = HERZ_SVG.replace('<svg', '<svg class="haelfte links"') +
+        HERZ_SVG.replace('<svg', '<svg class="haelfte rechts"');
+    herz.style.left = `${Math.random() * 110 - 5}%`;
+    herz.style.top = `${Math.random() * 110 - 5}%`;
+    herz.style.width = `${12 + Math.random() * 14}vmax`;
+    herz.style.color = HERZ_FARBEN[i % HERZ_FARBEN.length];
+    herz.style.setProperty('--drehung', `${Math.random() * 50 - 25}deg`);
+    herz.style.animationDelay = `${Math.random() * 0.4}s`;
+    regen.append(herz);
+  }
+
+  document.body.append(regen);
+
+  setTimeout(() => {
+    springen(); // hinter den Herzen zur nächsten Seite springen
+    regen.classList.add('weg');
+    if (gebrochen) regen.classList.add('bricht');
+  }, 1100);
+
+  setTimeout(() => regen.remove(), 2700);
+}
 
 export function initPaging() {
   const desktopOnly = window.matchMedia('(min-width: 801px) and (pointer: fine)');
   const targets = [...document.querySelectorAll('section, footer')];
+
+  // Fläche, die beim Seitenwechsel in der Farbe der Abschnitte überblendet
+  const overlay = document.createElement('div');
+  overlay.className = 'seitenwechsel';
+  document.body.append(overlay);
+
+  // Hintergrundfarbe eines Abschnitts (ohne eigene Farbe: die der Seite)
+  function farbe(element) {
+    const bg = getComputedStyle(element).backgroundColor;
+    return bg === 'rgba(0, 0, 0, 0)' ? getComputedStyle(document.body).backgroundColor : bg;
+  }
 
   let lockedUntil = 0;
   let isIdle = true;
@@ -31,16 +80,39 @@ export function initPaging() {
   }
 
   function go(direction) {
-    const next = Math.min(Math.max(currentIndex() + direction, 0), targets.length - 1);
+    const current = currentIndex();
+    const next = Math.min(Math.max(current + direction, 0), targets.length - 1);
+    if (next === current) return; // schon am Anfang oder am Ende
+
     const target = targets[next];
-    // Der Footer ist kurz: dann ganz nach unten scrollen
+    // Der Footer ist kurz: dann ganz nach unten
     const top =
-      target.tagName === 'FOOTER'
-        ? document.documentElement.scrollHeight - window.innerHeight
-        : target.offsetTop;
-    window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        target.tagName === 'FOOTER'
+            ? document.documentElement.scrollHeight - window.innerHeight
+            : target.offsetTop;
+
     lockedUntil = performance.now() + LOCK_MS;
     isIdle = false;
+
+    // Wer im System «Bewegung reduzieren» eingestellt hat: direkt springen
+    if (prefersReducedMotion) {
+      window.scrollTo({ top, behavior: 'instant' });
+      return;
+    }
+    // Nach «Und es funkt» und «Der Alltag» (nur vorwärts): Herzregen
+    const vonSeite = targets[current].id;
+    if (direction > 0 && (vonSeite === 'es-funkt' || vonSeite === 'alltag')) {
+      lockedUntil = performance.now() + HERZREGEN_MS;
+      herzRegen(() => window.scrollTo({ top, behavior: 'instant' }), vonSeite === 'alltag');
+      return;
+    }
+    overlay.style.backgroundColor = farbe(targets[current]); // Farbe der aktuellen Seite
+    overlay.classList.add('aktiv'); // Inhalt verschwindet in der Hintergrundfarbe
+    setTimeout(() => {
+      window.scrollTo({ top, behavior: 'instant' }); // ohne Gleiten springen
+      overlay.style.backgroundColor = farbe(target); // Farbe wechselt zur nächsten Seite
+      overlay.classList.remove('aktiv'); // neuer Inhalt erscheint
+    }, FADE_MS);
   }
 
   // Ist der aktuelle Abschnitt höher als der Bildschirm und noch nicht am Ende?
@@ -49,7 +121,7 @@ export function initPaging() {
     const target = targets[currentIndex()];
     const scrolledIn = window.scrollY - target.offsetTop;
     const remaining = target.offsetHeight - window.innerHeight - scrolledIn;
-    return direction > 0 ? remaining > 5 : scrolledIn > 5;
+    return direction > 0 ? remaining > 40 : scrolledIn > 40;
   }
 
   window.addEventListener(

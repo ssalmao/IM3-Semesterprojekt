@@ -112,9 +112,9 @@
     </section>
 
     <!-- 1.3 · Sie lernen sich kennen (hellrosa): beide gleiten aufeinander zu -->
-    <section class="chapter scene chapter-pink" data-kapitel="1">
+    <section class="chapter scene chapter-pink" data-kapitel="1" id="es-funkt">
         <div class="shell scene-grid scene-grid-3">
-            <img class="character from-left" src="img/characters/svg/enamoured_stephan.svg" alt="Illustration von Stephan">
+            <img class="character from-left" src="img/enamoured_stephan.svg" alt="Illustration von Stephan">
             <div class="scene-text scene-text-center">
                 <p class="lead">
                     Lisa ist wie so oft zu spät und rennt um die Ecke, direkt in Stephan,
@@ -123,7 +123,7 @@
                 </p>
                 <p class="chapter-title">Und es funkt.</p>
             </div>
-            <img class="character figure-right figure-small from-right" src="img/characters/svg/enamoured_lisa.svg" alt="Illustration von Lisa">
+            <img class="character figure-right figure-small from-right" src="img/enamoured_lisa.svg" alt="Illustration von Lisa">
         </div>
     </section>
 
@@ -144,7 +144,7 @@
                     Männer <span id="age-men-last">–</span> Jahre
                 </p>
             </div>
-            <img class="character figure-right" src="img/characters/svg/loving_couple.svg" alt="Illustration von Stephan und Lisa als Paar">
+            <img class="character figure-right" src="img/loving_couple.svg" alt="Illustration von Stephan und Lisa als Paar">
         </div>
     </section>
 
@@ -158,7 +158,7 @@
                     <p class="kennzahl"><strong data-count="27">27</strong> <span>Stephan</span></p>
                 </div>
                 <p class="lead">
-                    Wären die beiden 1975 zur Welt gekommen, sähe ihre Geschichte anders aus.
+                    Hätten die beiden 1975 geheiratet, sähe das etwas anders aus.
                     Damals heirateten Frauen im Schnitt mit 24, Männer mit knapp 27.
                 </p>
                 <p class="source-line">
@@ -198,7 +198,7 @@
             <div class="chapter-text">
                 <h2 class="chapter-title">Heiratsalter</h2>
                 <p>
-                    Am stärksten stieg das Heiratsalter in den ersten zehn Jahren: um fast zwei Jahre.
+                    Am stärksten stieg das Heiratsalter von 1975 bis 1985: um fast zwei Jahre.
                     Seither flacht die Kurve ab, bei den Männern deutlich.
                 </p>
             </div>
@@ -361,26 +361,26 @@
                 </p>
                 <p class="lead">Stephan und Lisa sind eines davon.</p>
             </div>
-            <img class="character figure-right" src="img/characters/svg/married_couple.svg" alt="Illustration von Stephan und Lisa als Brautpaar">
+            <img class="character figure-right" src="img/married_couple.svg" alt="Illustration von Stephan und Lisa als Brautpaar">
         </div>
     </section>
 
     <!-- 4.1 · Der Alltag (hellrosa): Paar streitet, Überleitung zu den Scheidungen -->
-    <section class="chapter scene chapter-pink" data-kapitel="4">
+    <section class="chapter scene chapter-pink" data-kapitel="4" id="alltag">
         <div class="shell scene-grid">
             <div class="scene-text">
                 <h2 class="chapter-title">Der Alltag</h2>
                 <p class="subtitle">Nicht jeder Tag ist ein Hochzeitstag.</p>
                 <p>
-                    Auch bei Stephan und Lisa kommt der Alltag. Lisa plant die Ferien bis auf die Minute,
-                    Stephan putzt lieber sein Velo. Aus kleinen Reibereien wird Streit.
+                    Auch bei Stephan und Lisa kommt der Alltag. Lisa plant die Ferien minutengenau,
+                    Stephan putzt lieber sein Fahrrad. Aus kleinen Reibereien wird Streit.
                 </p>
                 <p>
                     Manche Paare finden wieder zueinander, andere lassen sich scheiden.
                     Wie oft passiert das in der Schweiz?
                 </p>
             </div>
-            <img class="character figure-right" src="img/characters/svg/arguing_couple.svg" alt="Illustration von Stephan und Lisa im Streit">
+            <img class="character figure-right" src="img/arguing_couple.svg" alt="Illustration von Stephan und Lisa im Streit">
         </div>
     </section>
 
@@ -442,7 +442,7 @@
     <section class="chapter scene chapter-pink" data-kapitel="5">
         <div class="shell scene-grid scene-grid-3">
             <div class="half-figure half-left move-left">
-                <img src="img/characters/svg/divorced_couple.svg" alt="Illustration von Stephan, mit verschränkten Armen">
+                <img src="img/divorced_couple.svg" alt="Illustration von Stephan, mit verschränkten Armen">
             </div>
             <div class="scene-text scene-text-center">
                 <p class="lead">Wenn Stephan und Lisa sich trennen würden, dann im Schnitt nach</p>
@@ -454,7 +454,7 @@
                 <p class="source-line">Durchschnitt aller Ehen, die mit einer Scheidung enden. Ehen, die bis zum Tod halten, sind nicht mitgezählt.</p>
             </div>
             <div class="half-figure half-right move-right">
-                <img src="img/characters/svg/divorced_couple.svg" alt="Illustration von Lisa, mit verschränkten Armen">
+                <img src="img/divorced_couple.svg" alt="Illustration von Lisa, mit verschränkten Armen">
             </div>
         </div>
     </section>
@@ -481,12 +481,9 @@
                         <span id="duration-change">–</span> Jahre gestiegen.
                     </p>
                     <p class="note">
-                        Mögliche Gründe: Wer später heiratet, ist oft reifer, finanziell gefestigter und kennt
-                        sich schon länger. Eine US-Studie zeigt: Bis etwa 32 sinkt das Scheidungsrisiko mit
-                        jedem Jahr späterer Heirat um rund 11 Prozent, danach steigt es wieder leicht
-                        (<a href="https://ifstudies.org/blog/want-to-avoid-divorce-wait-to-get-married-but-not-too-long/" target="_blank" rel="noopener">Wolfinger, Institute for Family Studies, 2015</a>).
-                        Zudem trennen sich heute mehr Paare erst nach langer Ehe: 2025 waren 30 Prozent der
-                        geschiedenen Paare über 20 Jahre verheiratet, 1975 erst 12 Prozent (BFS).
+                        Mögliche Gründe: Wer später heiratet, ist oft reifer und finanziell gefestigter.
+                        Zudem trennen sich mehr Paare erst nach langer Ehe: 2025 waren 30 Prozent der
+                        Geschiedenen über 20 Jahre verheiratet, 1975 erst 12 Prozent (BFS).
                     </p>
                 </div>
             </div>
@@ -518,8 +515,7 @@
                 Ja, wir heiraten seltener und später. Und die Ehen halten eher: Seit dem Höchststand 2010
                 ist der Anteil der Ehen, die geschieden werden, von 54 auf 39 Prozent gesunken. Wer sich
                 trennt, tut das heute im Schnitt erst nach <span id="fazit-dauer-heute">–</span> Jahren.
-                Eine Entwarnung ist das aber nicht: Verglichen mit 1975 werden heute fast doppelt so viele
-                Ehen geschieden.
+                Verglichen mit 1975 werden heute aber fast doppelt so viele Ehen geschieden.
             </p>
             <p class="source-line">Quelle: BFS, BEVNAT · Anteil geschiedener Ehen: zusammengefasste Scheidungsziffer</p>
         </div>
@@ -528,7 +524,7 @@
     <!-- 6.1 · Offenes Ende (hellrosa): der Zettel kehrt zurück, mit der Antwort aus 2.1 -->
     <section class="chapter scene chapter-pink" data-kapitel="6">
         <div class="shell scene-grid ending-grid">
-            <img class="character" src="img/characters/svg/loving_couple.svg" alt="Illustration von Stephan und Lisa als Paar">
+            <img class="character" src="img/loving_couple.svg" alt="Illustration von Stephan und Lisa als Paar">
             <div class="scene-text">
                 <div class="zettel zettel-ende">
                     <div class="zettel-papier">
@@ -541,7 +537,7 @@
                     </div>
                 </div>
                 <h2 class="subtitle">Und Stephan und Lisa?</h2>
-                <p>Ob die beiden zusammenbleiben, sagen die Daten nicht. Das schreiben sie selbst.</p>
+                <p>Ob die beiden zusammenbleiben, sagen die Daten nicht. Das entscheiden sie selbst. Wir können aber anhand der Daten eine Vermutung aufstellen...</p>
             </div>
         </div>
     </section>
@@ -639,7 +635,7 @@
                         Die Ehedauer gilt nur für geschiedene Ehen. Heiraten und Scheidungen eines Jahres
                         betreffen verschiedene Paare. Ab 2022 enthalten die Heiraten auch gleichgeschlechtliche
                         Ehen und umgewandelte eingetragene Partnerschaften. Stephan und Lisa sind erfundene Figuren,
-                        ihr Alter stammt aus den Daten.
+                        ihr Alter wurde anhand der Daten bestimmt.
                     </p>
                 </div>
             </div>
