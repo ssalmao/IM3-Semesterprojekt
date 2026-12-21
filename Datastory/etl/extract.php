@@ -87,8 +87,9 @@ function fetchBfsTable(string $table, array $codes): array
     return $byYear;
 }
 
-    // Liest die lokale CSV
-
+/**
+ * Liest die lokale CSV (Rückfallebene, falls die BFS-API nicht erreichbar ist).
+ */
 function readLocalCsv(string $path): array
 {
     $handle = fopen($path, 'rb');

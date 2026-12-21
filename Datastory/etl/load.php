@@ -22,8 +22,16 @@ if (!is_file($configPath)) {
     exit("config.php fehlt im Datastory-Ordner.\n");
 }
 
-// Stellt $dsn, $username, $password und $options bereit
+// Stellt $dsn, $username, $password und $options bereit (optional $etlKey)
 require $configPath;
+
+// Schutz: Ist in config.php ein $etlKey gesetzt, läuft der Load im Browser nur
+// mit diesem Schlüssel (load.php?key=...). Der Cronjob auf dem Server ruft das
+// Script direkt mit PHP auf (CLI) und braucht keinen Schlüssel.
+if (PHP_SAPI !== 'cli' && isset($etlKey) && !hash_equals((string) $etlKey, (string) ($_GET['key'] ?? ''))) {
+    http_response_code(403);
+    exit("Kein Zugriff.\n");
+}
 
 // Bereinigte Daten und Audit aus transform.php holen
 $result = include __DIR__ . '/transform.php';
@@ -40,7 +48,8 @@ try {
     // Transaktion starten
     $pdo->beginTransaction();
 
-    // Alten Datenstand löschen (CSV ist immer der vollständige Stand)
+    // Alten Datenstand löschen: Extract liefert immer alle Jahre ab 1975,
+    // darum wird die Tabelle in jedem Durchlauf vollständig neu geschrieben
     $deletedRows = $pdo->exec('DELETE FROM yearly_stats');
     $pdo->exec('DELETE FROM etl_audit');
     echo $deletedRows . " alte Zeilen gelöscht.\n\n";

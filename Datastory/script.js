@@ -8,6 +8,7 @@
 import { initReveal } from './js/reveal.js'; // Abschnitte beim Scrollen einblenden
 import { initChapterNav } from './js/chapter-nav.js'; // Kapitelanzeige mit Herzen oben rechts
 import { initAnswer } from './js/answer.js'; // Umschlag öffnen, Ja/Nein/Vielleicht speichern
+import { initZettel } from './js/zettel.js'; // Zettel-Grössen an die Zettelbreite anpassen
 import { initPaging } from './js/paging.js'; // Am Computer immer einen Abschnitt weiter scrollen
 import { initSlider } from './js/slider.js'; // Pfeile ‹ › zwischen zwei Diagrammen
 import { loadStoryData } from './js/data.js'; // Daten aus unload.php laden (sonst Ersatzdatei)
@@ -25,6 +26,7 @@ if (!location.hash) window.scrollTo(0, 0);
 initReveal();
 initChapterNav();
 initAnswer();
+initZettel();
 initPaging();
 
 const { data, source } = await loadStoryData();

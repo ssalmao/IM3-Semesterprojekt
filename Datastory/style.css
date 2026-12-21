@@ -716,6 +716,7 @@ html {
   left: 15.7%;
   top: 18.5%;
   width: 69%;
+  --zettel-breite: calc(min(792px, 90vw, 70svh) * 0.69); /* 69 % des Umschlags */
   rotate: 2deg;
 }
 
@@ -731,12 +732,15 @@ html {
 
 /* --------------------------------------------------------------------------
    Zettel «Willst du mich heiraten?» (0.2, 2.1, 6.1)
-   Alle Grössen in cqw (Prozent der Zettelbreite), damit der Zettel
-   überall gleich aussieht, egal wie breit er ist.
+   Alle Grössen im Zettel sind in em angegeben. Die Schriftgrösse des Zettels
+   ist 1 % seiner Breite (--zettel-breite), also 1em = 1 % der Zettelbreite.
+   So sieht der Zettel überall gleich aus, egal wie breit er ist.
+   js/zettel.js misst die genaue Breite; die Werte hier sind der Startwert.
    -------------------------------------------------------------------------- */
 
 .zettel {
-  container-type: inline-size;
+  contain: inline-size; /* Breite hängt nicht vom Inhalt ab (sonst wächst der Zettel mit der Schrift) */
+  font-size: calc(var(--zettel-breite, 700px) / 100);
 }
 
 .zettel-papier {
@@ -744,18 +748,18 @@ html {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6.5cqw;
+  gap: 6.5em;
   aspect-ratio: 816 / 528;
-  padding: 8cqw 9cqw;
-  border-radius: 0.9cqw;
+  padding: 8em 9em;
+  border-radius: 0.9em;
   background: var(--cream);
-  box-shadow: 0 2.6cqw 3cqw rgba(38, 5, 5, 0.25);
+  box-shadow: 0 2.6em 3em rgba(38, 5, 5, 0.25);
 }
 
 .zettel-frage {
   margin: 0;
   font-family: var(--font-title);
-  font-size: 12.3cqw;
+  font-size: 12.3em;
   line-height: 1;
   color: var(--red-dark);
   white-space: nowrap;
@@ -763,17 +767,17 @@ html {
 
 .zettel-optionen {
   display: flex;
-  gap: 6.5cqw;
+  gap: 6.5em;
 }
 
 .zettel-option {
   display: flex;
   align-items: center;
-  gap: 2cqw;
+  gap: 0.4545em; /* 2 % der Zettelbreite (Schrift ist hier 4,4 %) */
   padding: 0;
   border: 0;
   background: none;
-  font: 700 4.4cqw/1 var(--font-text);
+  font: 700 4.4em/1 var(--font-text);
   color: var(--brown);
 }
 
@@ -826,7 +830,8 @@ button.zettel-option:focus-visible {
 }
 
 .zettel-frage-gross {
-  width: min(816px, 90vw, 95svh);
+  --zettel-breite: min(816px, 90vw, 95svh);
+  width: var(--zettel-breite);
   rotate: 2deg;
 }
 
@@ -1675,6 +1680,12 @@ button.zettel-option:focus-visible {
 }
 
 @media (max-width: 800px) {
+  /* Auf schmalen Bildschirmen kein zusätzlicher Innenabstand, sonst wird der
+     Inhalt zu schmal (der Rand von 1,25rem kommt bereits von der Breite) */
+  .shell {
+    padding-inline: 0;
+  }
+
   /* Szenen: Text oben, Figur(en) darunter */
   .scene-grid {
     grid-template-columns: 1fr;

@@ -207,7 +207,7 @@
 
     <!-- 1.7 · Kernaussage (dunkelrot): grosse Aussage plus Altersachse.
          Die Achse zeigt das Heiratsalter damals und heute; script.js setzt
-         die Positionen (--von / --bis in Prozent) und die Zahlen. -->
+         die Positionen (CSS-Variablen von und bis, in Prozent) und die Zahlen. -->
     <section class="statement statement-zeit" data-kapitel="1">
         <div class="shell">
             <p class="statement-klein">Wir heiraten heute rund</p>
