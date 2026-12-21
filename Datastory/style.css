@@ -963,6 +963,20 @@ button.zettel-option:focus-visible {
   height: min(65svh, 700px);
 }
 
+/* Figuren in zweispaltigen Szenen: in ihrer Spalte mittig statt ganz am
+   Bildschirmrand, damit sie näher beim Text stehen */
+.scene-grid:not(.scene-grid-3) > .character {
+  justify-self: center;
+  object-position: center bottom;
+}
+
+/* Die neuen Grafiken (WebP) sind ohne Rand zugeschnitten. Damit sie nicht am
+   Boden kleben, stehen sie etwas über der Unterkante, gleich hoch wie die
+   SVG-Figuren (z. B. Brautpaar), die diesen Abstand im Bild selbst haben. */
+.scene .character[src$='.webp'] {
+  margin-bottom: 5svh;
+}
+
 .lead {
   font-size: var(--size-lead);
   line-height: 1.4;
@@ -1113,6 +1127,35 @@ button.zettel-option:focus-visible {
   font-size: var(--size-subtitle);
   text-align: center;
   color: var(--brown);
+}
+
+/* Polaroid als fertige Grafik (Rahmen und Klebestreifen sind im Bild):
+   kein gezeichneter Rahmen, die Beschriftung steht im weissen Streifen unten */
+.polaroid-bild {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.polaroid-bild::before {
+  content: none;
+}
+
+.polaroid-bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35));
+}
+
+.polaroid-bild figcaption {
+  position: absolute;
+  inset: 81% 8% 3%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 
 /* Halbe Figuren (5.1): zeigt nur die linke bzw. rechte Hälfte von

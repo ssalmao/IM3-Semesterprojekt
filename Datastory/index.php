@@ -57,7 +57,6 @@
         <button type="button" class="umschlag-zu" aria-label="Brief öffnen">
             <?php include 'img/umschlag-zu.svg'; ?>
         </button>
-        <p class="cover-title">Für dich.</p>
         <p class="cover-hint">Klicken oder scrollen, um den Brief zu öffnen</p>
     </div>
 </section>
@@ -86,7 +85,7 @@
     <!-- 1.1 · Stephan (koralle): Figur gleitet von links ins Bild -->
     <section class="chapter scene chapter-coral" data-kapitel="1">
         <div class="shell scene-grid">
-            <img class="character from-left" src="img/stephan_velo.webp" alt="Illustration von Stephan, der sein rotes Velo poliert, daneben eine einsame Zimmerpflanze" width="925" height="1251">
+            <img class="character from-left" src="img/characters/stephan-velo.webp" alt="Illustration von Stephan, der kniend sein Velo putzt" width="1078" height="1013">
             <div class="scene-text">
                 <h2 class="chapter-title">Stephan</h2>
                 <p class="lead">
@@ -107,7 +106,7 @@
                     eine klare Meinung zu fast allem.
                 </p>
             </div>
-            <img class="character figure-right from-right" src="img/lisa_planerin.webp" alt="Illustration von Lisa mit Agenda, erhobenem Zeigefinger und Blick auf die Uhr" width="542" height="1450">
+            <img class="character figure-right from-right" src="img/characters/lisa-notizbuch.webp" alt="Illustration von Lisa, die etwas in ihr Notizbuch schreibt" width="455" height="1330">
         </div>
     </section>
 
@@ -144,7 +143,7 @@
                     Männer <span id="age-men-last">–</span> Jahre
                 </p>
             </div>
-            <img class="character figure-right" src="img/loving_couple.svg" alt="Illustration von Stephan und Lisa als Paar">
+            <img class="character figure-right" src="img/characters/umarmung.webp" width="549" height="1351" alt="Illustration von Stephan und Lisa, die sich umarmen">
         </div>
     </section>
 
@@ -166,10 +165,8 @@
                     Männer <span id="age-men-first">–</span> Jahre
                 </p>
             </div>
-            <figure class="polaroid">
-                <div class="polaroid-photo">
-                    <img class="retro" src="img/stephan_lisa_retro.svg" alt="Illustration von Lisa und Stephan in Kleidern der 1970er-Jahre" width="472" height="500">
-                </div>
+            <figure class="polaroid polaroid-bild">
+                <img src="img/characters/polaroid-1975.webp" alt="Polaroid von Lisa und Stephan in Kleidern der 1970er-Jahre" width="1016" height="1199">
                 <figcaption>Lisa und Stephan, 1975</figcaption>
             </figure>
         </div>
@@ -239,7 +236,7 @@
     <!-- 1.8 · Überleitung (rosa): führt zur Frage (Abschnitt 2) -->
     <section class="chapter scene chapter-rose" data-kapitel="1">
         <div class="shell scene-grid">
-            <img class="character" src="img/stephan_liebesbrief.webp" width="649" height="1481" alt="Illustration von Stephan mit einem Liebesbrief in der Hand">
+            <img class="character" src="img/characters/stephan-brief.webp" width="387" height="1391" alt="Illustration von Stephan mit einem Brief mit Herz in den Händen">
             <div class="scene-text scene-text-mitte">
                 <p class="lead">Stephan hat sich also Zeit gelassen.</p>
                 <p class="chapter-title">Aber jetzt hat er eine Frage.</p>
@@ -524,7 +521,7 @@
     <!-- 6.1 · Offenes Ende (hellrosa): der Zettel kehrt zurück, mit der Antwort aus 2.1 -->
     <section class="chapter scene chapter-pink" data-kapitel="6">
         <div class="shell scene-grid ending-grid">
-            <img class="character" src="img/loving_couple.svg" alt="Illustration von Stephan und Lisa als Paar">
+            <img class="character" src="img/characters/antrag.webp" width="1043" height="1235" alt="Illustration von Stephan, der Lisa kniend einen Ring anbietet">
             <div class="scene-text">
                 <div class="zettel zettel-ende">
                     <div class="zettel-papier">

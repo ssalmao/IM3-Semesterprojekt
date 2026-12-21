@@ -26,27 +26,25 @@ Scheidungen und Ehedauer von 1975 bis 2025. Ein PHP-ETL holt die Daten live
 
 ### Desktop
 
-![Startseite mit Umschlag (Desktop)](docs/screenshots/desktop-titel.png)
+![Startseite mit Umschlag (Desktop)](Datastory/img/readme/desktop-titel.png)
 
-![Kapitel Heiratsalter mit Diagramm (Desktop)](docs/screenshots/desktop-heiratsalter.png)
+![Kapitel Heiratsalter mit Diagramm (Desktop)](Datastory/img/readme/desktop-heiratsalter.png)
 
-![Dein Zeitraum: zwei Jahre vergleichen (Desktop)](docs/screenshots/desktop-zeitraum.png)
+![Dein Zeitraum: zwei Jahre vergleichen (Desktop)](Datastory/img/readme/desktop-zeitraum.png)
 
 ### Mobile
 
 <p>
-  <img src="docs/screenshots/mobile-funkt.png" alt="Szene «Und es funkt» (Mobile)" width="260">
-  <img src="docs/screenshots/mobile-heiratsalter.png" alt="Kapitel Heiratsalter (Mobile)" width="260">
-  <img src="docs/screenshots/mobile-zeitraum.png" alt="Dein Zeitraum (Mobile)" width="260">
+  <img src="Datastory/img/readme/mobile-funkt.png" alt="Szene «Und es funkt» (Mobile)" width="260">
+  <img src="Datastory/img/readme/mobile-heiratsalter.png" alt="Kapitel Heiratsalter (Mobile)" width="260">
+  <img src="Datastory/img/readme/mobile-zeitraum.png" alt="Dein Zeitraum (Mobile)" width="260">
 </p>
 
 ## Marktstand
 
-<!-- TODO: Foto des Marktstands in docs/ ablegen (z. B. docs/marktstand.jpg)
-     und den Platzhalter unten durch das Bild ersetzen:
-     ![Unser Marktstand](docs/marktstand.jpg) -->
+![Unser Marktstand](Datastory/img/readme/marktstand.jpeg)
 
-*Foto folgt.*
+![Plakat am Marktstand](Datastory/img/readme/marktstand-plakat.jpeg)
 
 ## Story
 
@@ -97,24 +95,24 @@ Schnitt bei der ersten Heirat sind.
   die lokale CSV. Ist die Datenbank nicht erreichbar, lädt das Frontend eine
   JSON-Datei mit demselben Aufbau. Die Story funktioniert so immer.
 - **Storytelling mit Daten:** Zahlen allein erzählen keine Geschichte. Mit
-  Figuren, einer Leitfrage und einem Fazit werden die Diagramme verständlich.
+  Figuren, Grafiken, einer Leitfrage und einem Fazit werden die Diagramme verständlich.
 - **Zusammenarbeit mit Git:** regelmässig pullen, kleine Commits machen und
   absprechen, wer gerade an welcher Datei arbeitet.
+- **GitHub und Webserver sind zwei getrennte Orte:** Ein Push allein bringt nichts online.
 
 ## Schwierigkeiten
 
-- **Merge-Konflikte:** Nach längeren Pausen hatten wir lokale Änderungen, die
-  mit dem Stand auf GitHub kollidierten. Gelöst haben wir es, indem wir den
+- **Merge-Konflikte:** Nach längeren Pausen hatte jemand Änderungen, die
+  mit dem aktualisierten Stand auf GitHub kollidierten. Gelöst haben wir es, indem wir den
   Merge abgebrochen, die alten lokalen Änderungen verworfen und neu gepullt
   haben.
 - **Verschobene Dateien:** Nach dem Umbenennen des Bilderordners zeigten
   einzelne Pfade noch auf den alten Ort. Online fiel das nicht auf, weil der
   alte Ordner auf dem Server noch lag. Lokal fehlten die Bilder.
-- **Deployment:** Wer mehrere FTP-Verbindungen eingerichtet hat, lädt schnell
-  auf den falschen Server hoch. GitHub und Webserver sind zwei getrennte
-  Orte: Ein Push allein bringt nichts online.
+- **Deployment:** Wenn man durch verschiedene Übungen/Dateien mehrere FTP-Verbindungen eingerichtet hat, lädt man schnell
+  auf den falschen Server hoch.
 - **Seitenweises Scrollen:** Abschnitte, die höher als der Bildschirm sind,
-  brauchten mehrere Scrolls. Wir haben Texte gekürzt und die Abstände auf
+  brauchten mehrere Scrolls. Da wir aber mit einem Scroll auf der nächsten Seite sein wollen, haben wir die Texte gekürzt und die Abstände auf
   niedrigen Bildschirmen verkleinert.
 - **Validierung:** Der W3C-CSS-Validator kennt Container Queries (`cqw`) noch
   nicht. Wir haben den Zettel deshalb auf `em` umgebaut, die Zettelbreite
@@ -126,6 +124,7 @@ Schnitt bei der ersten Heirat sind.
   Heiratshäufigkeit (px-x-0102020202_110), Scheidungen und
   Scheidungshäufigkeit (px-x-0102020203_110), Statistik der natürlichen
   Bevölkerungsbewegung (BEVNAT).
+- **Grafiken von Lisa und Stephan:** KI-Generiert mit ChatGPT
 - **Diagramme:** [Chart.js 4.5.1](https://www.chartjs.org/), eingebunden über
   jsDelivr.
 - **Schriften:** MonteCarlo und Montserrat (Google Fonts, SIL Open Font
@@ -136,10 +135,6 @@ Schnitt bei der ersten Heirat sind.
 - **Kursunterlagen:** Unterlagen und Beispiele aus IM3 (FHGR).
 - **KI-Werkzeuge:** Claude (Anthropic) für Fehlersuche, Git-Fragen, Aufräumen
   des CSS, Überblend- und Herzeffekte sowie Textentwürfe.
-
-<!-- TODO: Herkunft der Illustrationen von Lisa und Stephan ergänzen
-     (selbst gezeichnet, KI-generiert, Stock?) und weitere genutzte
-     KI-Werkzeuge (z. B. GitHub Copilot, ChatGPT) mit Zweck nennen. -->
 
 ## Einrichtung
 
