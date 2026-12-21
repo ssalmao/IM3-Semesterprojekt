@@ -93,7 +93,7 @@ $audit['output_rows'] = count($rows);
 
 // Ergebnis für load.php
 return [
-    'question' => 'Heiraten wir später und halten Ehen länger?',
+    'question' => 'Heiraten wir heute seltener und halten unsere Ehen dafür länger?',
     'rules' => [
         'ranges' => RULES,
         'duplicate_key' => 'year',

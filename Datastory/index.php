@@ -12,8 +12,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Ehe und Scheidung in der Schweiz · Datastory</title>
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
     <meta name="description"
-          content="Heiraten wir später und halten Ehen länger? Eine Datastory mit BFS-Daten von 1975 bis 2025.">
+          content="Heiraten wir heute seltener und halten unsere Ehen dafür länger? Eine Datastory mit BFS-Daten von 1975 bis 2025.">
 
     <!-- Einbindung vom CSS Style Sheet einbinden -->
     <link rel="stylesheet" href="style.css">
@@ -46,6 +52,8 @@
      die Klappe (#Klappe) einzeln bewegen kann. -->
 <section class="cover" id="umschlag">
     <div class="shell cover-inner">
+        <h1 class="story-title">Bis dass der Tod uns scheidet?</h1>
+        <p class="story-subtitle">Eine Datastory über Ehe und Scheidung in der Schweiz</p>
         <button type="button" class="umschlag-zu" aria-label="Brief öffnen">
             <?php include 'img/umschlag-zu.svg'; ?>
         </button>
@@ -58,9 +66,9 @@
      Drei Ebenen übereinander: Rückseite, Zettel, Vordertasche. -->
 <section class="cover cover-letter" id="brief">
     <div class="shell cover-inner">
-        <h1 class="story-title">Bis dass der Tod uns scheidet?</h1>
-        <p class="story-subtitle">Eine Datastory über Ehe und Scheidung in der Schweiz</p>
-        <p class="story-quelle">Daten: Bundesamt für Statistik (BFS), 1975 bis heute</p>
+        <!-- Leitfrage der Story; das Fazit (6.0) beantwortet sie.
+             Titel und Untertitel stehen auf dem Umschlag (0.1), die Quelle in Methode und Footer. -->
+        <h2 class="story-leitfrage">Heiraten wir heute seltener und halten unsere Ehen dafür länger?</h2>
         <div class="umschlag-offen">
             <img class="umschlag-ebene" src="img/umschlag-offen-hinten.svg" alt="" width="792" height="782">
             <div class="zettel zettel-im-umschlag">
@@ -128,7 +136,7 @@
                     <p class="kennzahl"><strong data-count="32">32</strong> <span>Stephan</span></p>
                 </div>
                 <p class="lead">
-                    Lisa und Stephan sind nicht zufällig 30 und 32. Genau so alt sind Frauen und Männer
+                    Lisa und Stephan sind nicht zufällig 30 und 32. Rund so alt sind Frauen und Männer
                     in der Schweiz heute im Schnitt, wenn sie zum ersten Mal heiraten.
                 </p>
                 <p class="source-line">
@@ -173,11 +181,12 @@
             <figure class="chart-card">
                 <div class="chart-head">
                     <p class="chart-name">Durchschnittsalter bei der ersten Heirat</p>
-                    <!-- Legende im HTML statt im Canvas, damit sie wie im Figma aussieht -->
-                    <ul class="chart-legend">
-                        <li><span class="legend-dot legend-men"></span>Männer</li>
-                        <li><span class="legend-dot legend-women"></span>Frauen</li>
-                    </ul>
+                    <!-- Legende als Knöpfe: blendet Männer / Frauen ein und aus.
+                         Auf dem Handy ist immer nur eine Reihe sichtbar (charts.js). -->
+                    <div class="chart-legend" id="age-legend" role="group" aria-label="Datenreihe wählen">
+                        <button type="button" class="legend-button" data-series="0" aria-pressed="true"><span class="legend-dot legend-men"></span>Männer</button>
+                        <button type="button" class="legend-button" data-series="1" aria-pressed="true"><span class="legend-dot legend-women"></span>Frauen</button>
+                    </div>
                     <p class="chart-unit">Jahre</p>
                 </div>
                 <div class="chart-box">
@@ -273,10 +282,11 @@
                 <article class="answer-card" data-antwort="nein">
                     <p class="answer-label"><span class="kaestchen ist-angekreuzt"></span>Nein</p>
                     <p>
-                        Nein? Verständlich. <span id="ratio-last-year">–</span> kamen in der Schweiz auf
-                        100 Hochzeiten <span id="ratio-last">–</span> Scheidungen.
-                        <span class="first-year">–</span> waren es erst <span id="ratio-first">–</span>.
+                        Nein? Verständlich. Von 10 Ehen werden heute rund 4 geschieden.
+                        1975 waren es erst 2.
                     </p>
+                    <!-- Kennzahl nicht in der Datenbank, darum fix mit Quelle -->
+                    <p class="source-line">BFS, zusammengefasste Scheidungsziffer: 2025 39,1&nbsp;%, 1975 20,9&nbsp;%</p>
                 </article>
                 <article class="answer-card" data-antwort="vielleicht">
                     <p class="answer-label"><span class="kaestchen ist-angekreuzt"></span>Vielleicht</p>
@@ -328,12 +338,12 @@
                 <h2 class="chapter-title">Heiraten</h2>
                 <p>
                     Am meisten Hochzeiten gab es <span id="peak-marriages-year">–</span>:
-                    <span id="peak-marriages-value">–</span> Paare sagten Ja. Seither ist die Zahl
-                    gesunken, obwohl die Bevölkerung gewachsen ist.
+                    <span id="peak-marriages-value">–</span> Paare sagten Ja. Seither sinkt die Zahl,
+                    obwohl die Bevölkerung wächst.
                 </p>
                 <p class="note">
-                    Hätten Stephan und Lisa 2020 heiraten wollen, hätten sie wohl verschieben müssen.
-                    2022 wurde vieles nachgeholt.
+                    2020 verschoben viele Paare ihre Hochzeit, 2022 holten sie nach. Seit Juli 2022 zählt
+                    zudem die Ehe für alle mit, auch umgewandelte eingetragene Partnerschaften.
                 </p>
             </div>
         </div>
@@ -381,18 +391,15 @@
                 <h2 class="chapter-title">Scheidungen</h2>
                 <p>
                     Den Höchststand erreichten die Scheidungen <span id="peak-divorces-year">–</span>
-                    mit rund <span id="peak-divorces-value">–</span> Fällen. Seither gehen sie leicht zurück.
+                    mit <span id="peak-divorces-value">–</span> Fällen. Seither gehen sie leicht zurück.
                 </p>
                 <p>
-                    Bis 1999 musste vor Gericht ein schweres Verschulden nachgewiesen werden, zum Beispiel
-                    Ehebruch. Seit dem 1. Januar 2000 gilt das Zerrüttungsprinzip: Wollen beide die Scheidung,
-                    braucht es keine Schuldfrage mehr. Will nur eine Person die Scheidung, muss das Paar
-                    zuerst getrennt leben: anfangs vier Jahre, seit 2004 zwei Jahre.
+                    Bis 1999 lief fast jede Scheidung über die «tiefe Zerrüttung» der Ehe. Seit 2000 braucht
+                    es keinen Grund mehr, wenn beide die Scheidung wollen.
                 </p>
                 <p class="note">
-                    Der Knick um 2000: Viele Paare liessen sich 1999 noch nach altem Recht scheiden.
-                    Das neue Verfahren mit zwei Monaten Bedenkzeit dauerte länger, viele Scheidungen fielen
-                    erst ins Jahr 2001.
+                    Der Knick um 2000: Viele liessen sich 1999 noch nach altem Recht scheiden.
+                    Das neue Verfahren dauerte zuerst länger.
                 </p>
             </div>
             <figure class="chart-card slider">
@@ -475,12 +482,46 @@
                     </p>
                     <p class="note">
                         Mögliche Gründe: Wer später heiratet, ist oft reifer, finanziell gefestigter und kennt
-                        sich schon länger. Studien zeigen, dass das Scheidungsrisiko sinkt, je später man zum
-                        ersten Mal heiratet. Zudem trennen sich heute mehr Paare erst nach langer Ehe,
-                        etwa wenn die Kinder ausgezogen sind.
+                        sich schon länger. Eine US-Studie zeigt: Bis etwa 32 sinkt das Scheidungsrisiko mit
+                        jedem Jahr späterer Heirat um rund 11 Prozent, danach steigt es wieder leicht
+                        (<a href="https://ifstudies.org/blog/want-to-avoid-divorce-wait-to-get-married-but-not-too-long/" target="_blank" rel="noopener">Wolfinger, Institute for Family Studies, 2015</a>).
+                        Zudem trennen sich heute mehr Paare erst nach langer Ehe: 2025 waren 30 Prozent der
+                        geschiedenen Paare über 20 Jahre verheiratet, 1975 erst 12 Prozent (BFS).
                     </p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- 6.0 · Fazit (dunkelrot): beantwortet die Leitfrage aus dem Brief (0.2).
+         Die drei Zahlen setzt script.js aus den Daten, die Scheidungsziffer
+         ist nicht in der Datenbank und steht darum fix im Text. -->
+    <section class="chapter chapter-dark fazit" data-kapitel="6" id="fazit">
+        <div class="shell">
+            <p class="fazit-frage">Heiraten wir heute seltener und halten unsere Ehen dafür länger?</p>
+            <h2 class="chapter-title">Die Antwort</h2>
+            <div class="fazit-zahlen">
+                <div class="fazit-zahl">
+                    <strong><span id="fazit-rate">–</span> %</strong>
+                    <span>Heiraten pro 1000 Einwohner seit <span class="first-year">–</span></span>
+                </div>
+                <div class="fazit-zahl">
+                    <strong>+<span id="fazit-alter">–</span> Jahre</strong>
+                    <span>Alter bei der ersten Heirat</span>
+                </div>
+                <div class="fazit-zahl">
+                    <strong>+<span id="fazit-dauer">–</span> Jahre</strong>
+                    <span>Ehedauer bis zur Scheidung</span>
+                </div>
+            </div>
+            <p class="fazit-text">
+                Ja, wir heiraten seltener und später. Und die Ehen halten eher: Seit dem Höchststand 2010
+                ist der Anteil der Ehen, die geschieden werden, von 54 auf 39 Prozent gesunken. Wer sich
+                trennt, tut das heute im Schnitt erst nach <span id="fazit-dauer-heute">–</span> Jahren.
+                Eine Entwarnung ist das aber nicht: Verglichen mit 1975 werden heute fast doppelt so viele
+                Ehen geschieden.
+            </p>
+            <p class="source-line">Quelle: BFS, BEVNAT · Anteil geschiedener Ehen: zusammengefasste Scheidungsziffer</p>
         </div>
     </section>
 
@@ -490,26 +531,93 @@
             <img class="character" src="img/characters/svg/loving_couple.svg" alt="Illustration von Stephan und Lisa als Paar">
             <div class="scene-text">
                 <div class="zettel zettel-ende">
-                <div class="zettel-papier">
-                    <p class="zettel-frage">Willst du mich heiraten?</p>
-                    <div class="zettel-optionen">
-                        <span class="zettel-option" data-antwort="ja"><span class="kaestchen"></span>Ja</span>
-                        <span class="zettel-option" data-antwort="nein"><span class="kaestchen"></span>Nein</span>
-                        <span class="zettel-option" data-antwort="vielleicht"><span class="kaestchen"></span>Vielleicht</span>
+                    <div class="zettel-papier">
+                        <p class="zettel-frage">Willst du mich heiraten?</p>
+                        <div class="zettel-optionen">
+                            <span class="zettel-option" data-antwort="ja"><span class="kaestchen"></span>Ja</span>
+                            <span class="zettel-option" data-antwort="nein"><span class="kaestchen"></span>Nein</span>
+                            <span class="zettel-option" data-antwort="vielleicht"><span class="kaestchen"></span>Vielleicht</span>
+                        </div>
                     </div>
                 </div>
-            </div>
                 <h2 class="subtitle">Und Stephan und Lisa?</h2>
                 <p>Ob die beiden zusammenbleiben, sagen die Daten nicht. Das schreiben sie selbst.</p>
             </div>
         </div>
     </section>
 
+    <!-- 6.2 · Dein Zeitraum (crème): Lesende wählen zwei Jahre, script.js fragt
+         unload.php?from=…&to=… ab und zeigt die Veränderung im Zeitraum -->
+    <section class="chapter chapter-light zeitraum" data-kapitel="6" id="zeitraum">
+        <div class="shell">
+            <h2 class="chapter-title">Dein Zeitraum</h2>
+            <p class="zeitraum-intro">
+                Wähle zwei Jahre, zum Beispiel dein Geburtsjahr und heute. Wie hat sich die Ehe in dieser Zeit verändert?
+            </p>
+
+            <form class="zeitraum-form" id="zeitraum-form">
+                <label class="zeitraum-feld">
+                    <span>Von</span>
+                    <select id="zeitraum-von" name="from"></select>
+                </label>
+                <label class="zeitraum-feld">
+                    <span>Bis</span>
+                    <select id="zeitraum-bis" name="to"></select>
+                </label>
+            </form>
+
+            <div class="chapter-grid zeitraum-grid">
+                <div class="zeitraum-zahlen">
+                    <div class="zeitraum-kachel" data-zeitraum="heiraten">
+                        <p class="zeitraum-label">Heiraten pro Jahr</p>
+                        <p class="zeitraum-werte">–</p>
+                        <p class="zeitraum-veraenderung"></p>
+                    </div>
+                    <div class="zeitraum-kachel" data-zeitraum="scheidungen">
+                        <p class="zeitraum-label">Scheidungen pro Jahr</p>
+                        <p class="zeitraum-werte">–</p>
+                        <p class="zeitraum-veraenderung"></p>
+                    </div>
+                    <div class="zeitraum-kachel" data-zeitraum="alter-frauen">
+                        <p class="zeitraum-label">Heiratsalter Frauen</p>
+                        <p class="zeitraum-werte">–</p>
+                        <p class="zeitraum-veraenderung"></p>
+                    </div>
+                    <div class="zeitraum-kachel" data-zeitraum="alter-maenner">
+                        <p class="zeitraum-label">Heiratsalter Männer</p>
+                        <p class="zeitraum-werte">–</p>
+                        <p class="zeitraum-veraenderung"></p>
+                    </div>
+                    <div class="zeitraum-kachel" data-zeitraum="dauer">
+                        <p class="zeitraum-label">Ehedauer bis zur Scheidung</p>
+                        <p class="zeitraum-werte">–</p>
+                        <p class="zeitraum-veraenderung"></p>
+                    </div>
+                </div>
+
+                <figure class="chart-card">
+                    <div class="chart-head">
+                        <p class="chart-name">Heiraten und Scheidungen im Zeitraum</p>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-dot legend-zeitraum-heiraten"></span>Heiraten</span>
+                            <span class="legend-item"><span class="legend-dot legend-zeitraum-scheidungen"></span>Scheidungen</span>
+                        </div>
+                    </div>
+                    <div class="chart-box zeitraum-chart-box">
+                        <canvas id="zeitraum-chart" role="img"
+                                aria-label="Liniendiagramm der Heiraten und Scheidungen pro Jahr im gewählten Zeitraum."></canvas>
+                    </div>
+                    <figcaption class="chart-source" id="zeitraum-status" aria-live="polite">Quelle: BFS, BEVNAT</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
     <!-- 7.1 · Methode (hellrosa): Quelle, Bereinigung, Grenzen (Transparenz) -->
-    <section class="method">
+    <section class="method chapter-coral">
         <div class="shell">
             <h2 class="chapter-title">Methode</h2>
-            <div class="method-grid">
+            <div class="grid-3 method-grid">
                 <div>
                     <p class="method-label">Quelle</p>
                     <p>
@@ -529,7 +637,8 @@
                     <p class="method-label">Grenzen</p>
                     <p>
                         Die Ehedauer gilt nur für geschiedene Ehen. Heiraten und Scheidungen eines Jahres
-                        betreffen verschiedene Paare. Stephan und Lisa sind erfundene Figuren,
+                        betreffen verschiedene Paare. Ab 2022 enthalten die Heiraten auch gleichgeschlechtliche
+                        Ehen und umgewandelte eingetragene Partnerschaften. Stephan und Lisa sind erfundene Figuren,
                         ihr Alter stammt aus den Daten.
                     </p>
                 </div>
@@ -540,7 +649,7 @@
 </main>
 
 <footer class="footer">
-    <div class="shell footer-inner">
+    <div class="shell grid-3 footer-inner">
         <div class="footer-titel">
             <p class="footer-name">Bis dass der Tod uns scheidet?</p>
             <p>Eine Datastory über Ehe und Scheidung in der Schweiz</p>

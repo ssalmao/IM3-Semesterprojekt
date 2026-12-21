@@ -1,51 +1,70 @@
-# Beispielprojekt: Studium in Wellen
+# Bis dass der Tod uns scheidet?
 
-Eine kleine Data Story für den IM3-Unterricht. Vier CSV-Dateien mit dem
-Stundenplan von HS25 bis FS27 durchlaufen die vollständige Kurskette:
+Eine Data Story über Ehe und Scheidung in der Schweiz für das Modul IM3.
+Jahreswerte des Bundesamts für Statistik (BFS) von 1975 bis 2025 durchlaufen
+die vollständige Kurskette:
 
 ```text
 CSV → Extract → Transform → Load → MySQL → Unload/JSON → Chart.js
 ```
 
-Die Geschichte beantwortet eine Frage: **Wie gleichmässig ist ein Semester
-wirklich?** Gezeigt wird die Klasse `mmp25c2`, weil sie in allen vier Dateien
-vorkommt.
+Die Geschichte beantwortet eine Frage: **Heiraten wir heute seltener und
+halten unsere Ehen dafür länger?** Durch die Story führen die Figuren Lisa und
+Stephan. Sie sind so alt, wie Frauen und Männer in der Schweiz heute im
+Schnitt bei der ersten Heirat sind.
+
+## Kurzbeschreibung
+
+«Bis dass der Tod uns scheidet?» ist eine scrollbare Data Story über Ehe und
+Scheidung in der Schweiz. Sie geht der Frage nach: Heiraten wir heute seltener
+und halten unsere Ehen dafür länger? Die Figuren Lisa und Stephan führen durch
+Kennenlernen, Antrag, Hochzeit, Krise und Trennung. Diagramme zeigen
+Heiratsalter, Heiraten, Scheidungen und Ehedauer von 1975 bis 2025. Die Daten
+stammen vom BFS (BEVNAT), werden per ETL in eine MySQL-Datenbank geladen und
+über `unload.php` als JSON an Chart.js geliefert.
 
 ## Story
 
-1. **Wochen:** Unterricht verteilt sich nicht gleichmässig, sondern kommt in
-   Wellen.
-2. **Tage:** Der Mittwoch trägt am meisten.
-3. **Ort:** Online-Unterricht bleibt die Ausnahme.
+1. **Kennenlernen:** Wir heiraten heute rund sechs Jahre später als 1975.
+2. **Die Frage:** «Willst du mich heiraten?» Ja, Nein oder Vielleicht. Jede
+   Antwort führt zu einer Zahl: Heiraten seit 1975, Scheidungsziffer, Heiraten
+   pro 1000 Einwohnende.
+3. **Hochzeit:** Seit dem Höchststand Anfang der 1990er-Jahre heiraten pro
+   Jahr weniger Paare, obwohl die Bevölkerung gewachsen ist.
+4. **Krise:** Scheidungen erreichten ihren Höchststand und gehen seither
+   leicht zurück.
+5. **Wie lange?** Ehen, die geschieden werden, dauern heute länger als 1975.
+6. **Ende:** Das Fazit beantwortet die Leitfrage. Danach können Lesende unter
+   «Dein Zeitraum» zwei Jahre wählen und die Veränderung selbst vergleichen.
 
-Der Semesterfilter aktualisiert Kennzahlen und alle drei Diagramme. Bei einer
-Auswahl fragt JavaScript `unload.php?semester=FS27` neu an. Der Filter wird im
-Endpunkt zu einer `WHERE`-Bedingung.
-
+Der Zeitraumvergleich fragt JavaScript `unload.php?from=2000&to=2025` neu an.
+Der Filter wird im Endpunkt zu einer `WHERE`-Bedingung.
 
 ### 1. Datenbankzugang
 
-Im Hauptordner des Kurs-Repositories eine `config.php` anlegen. Als Vorlage
-dient `config.template.php`.
+Im Ordner `Datastory` eine `config.php` anlegen. Sie stellt `$dsn`,
+`$username`, `$password` und `$options` für PDO bereit.
 
 ### 2. Tabellen anlegen
 
-Den Inhalt von `etl/stundenplan.sql` in phpMyAdmin im Reiter «SQL» ausführen.
+Den Inhalt von `etl/ehen_scheidungen.sql` in phpMyAdmin im Reiter «SQL»
+ausführen.
 
 ### 3. Daten laden
 
-Auf dem Webserver einmal aufrufen:
+Auf dem Webserver einmal von Hand aufrufen:
 
 ```text
-https://subdomain.eure-domain.ch/etl/load.php
+https://im3-datastory.umugosit.myhostpoint.ch/Datastory/etl/load.php
 ```
 
-Die Ausgabe muss am Ende 325 Zeitblöcke melden.
+Die Ausgabe meldet die geschriebenen Jahre und Prüfwerte und zeigt zur
+Kontrolle die Werte direkt aus der Datenbank.
 
 ### 4. Story öffnen
 
 ```text
-https://subdomain.eure-domain.ch
+https://im3-datastory.umugosit.myhostpoint.ch/Datastory/index.php
 ```
 
 `index.php` lädt über `script.js` den JSON-Endpunkt `unload.php`.
@@ -55,39 +74,38 @@ https://subdomain.eure-domain.ch
 Zum schnellen Zeigen ohne Datenbank:
 
 ```bash
-cd beispielprojekt/stundenplan
+cd Datastory
 php -S localhost:8000
 ```
 
 Danach `http://localhost:8000` öffnen. Wenn Datenbank oder `config.php` fehlen,
-lädt JavaScript automatisch `data/schedule-summary.json`. Die Seite nennt ihre
-aktuelle Quelle direkt unter dem Semesterfilter.
+lädt JavaScript automatisch `data/story-summary.json`.
 
 ## Der Datenfluss
 
 ### Extract
 
-`etl/extract.php` liest die vier CSV-Dateien mit `fgetcsv()`. Es verändert
-nichts und gibt 2644 Rohzeilen als PHP-Array zurück.
+`etl/extract.php` liest `data/raw/ehen-scheidungen.csv` mit `fgetcsv()`. Es
+prüft die Kopfzeile, entfernt ein allfälliges BOM von Excel und gibt die
+Rohzeilen als PHP-Array zurück.
 
 ### Transform
 
 `etl/transform.php` übernimmt das Array aus Extract und:
 
-- filtert auf `mmp25c2`,
-- entfernt 43 doppelte Zeitfenster,
-- korrigiert eine unplausible Dauer von 27,25 auf 3,25 Stunden,
-- vereinheitlicht die Ortsangabe zu `in_person`, `online` oder `unclear`,
-- formatiert Datum, Dauer und Wochentag für die Datenbank.
+- prüft jeden Wert auf einen plausiblen Bereich (z. B. Alter 15 bis 70),
+- verwirft Zeilen ohne Zahlwert (leer, «...», «X»),
+- wandelt Werte in Ganz- oder Dezimalzahlen um,
+- entfernt doppelte Jahre,
+- sortiert nach Jahr.
 
-Ergebnis: 325 bereinigte Zeitblöcke.
+Ergebnis: eine bereinigte Zeile pro Jahr von 1975 bis 2025.
 
 ### Load
 
 `etl/load.php` ruft den Transform auf, verbindet sich mit PDO und schreibt:
 
-- vier Zeilen nach `semesters`,
-- 325 Zeilen nach `schedule_slots`,
+- eine Zeile pro Jahr nach `yearly_stats`,
 - fünf Prüfwerte nach `etl_audit`.
 
 Der Load läuft in einer Transaktion. Bei einem Fehler wird nichts teilweise
@@ -95,15 +113,15 @@ gespeichert.
 
 ### Unload
 
-`unload.php` liest die Zeitblöcke mit `SELECT` und `JOIN`, aggregiert sie für
-die drei Grafiken und liefert JSON. Optional filtert `?semester=FS27` bereits
-in der Datenbank.
+`unload.php` liest die Jahreswerte mit `SELECT`, berechnet Kennzahlen wie
+Höchststände und Veränderungen seit 1975 und liefert JSON. Optional filtern
+`?from=` und `?to=` bereits in der Datenbank.
 
 ### Frontend
 
 `script.js` fragt zuerst `unload.php` an. Wenn der Endpunkt nicht erreichbar
-ist, lädt es die Fallback-Datei. Danach werden die Daten zu `labels` und
-`datasets` für Chart.js umgeformt.
+ist, lädt es die Fallback-Datei. Danach schreiben die Module im Ordner `js/`
+die Zahlen in den Text und erstellen sechs Diagramme mit Chart.js.
 
 ## Datenvertrag
 
@@ -111,14 +129,17 @@ Endpunkt und Fallback liefern dieselbe Form:
 
 ```json
 {
+  "meta": {},
   "audit": {
-    "duplicate_rows_removed": 43,
-    "duration_rows_corrected": 1
+    "source_rows": 51,
+    "duplicate_rows_removed": 0
   },
-  "semesters": [],
-  "weekly": [],
-  "weekdays": [],
-  "modes": []
+  "summary": {},
+  "years": [],
+  "marriages": {},
+  "divorces": {},
+  "age": {},
+  "duration": []
 }
 ```
 
@@ -126,30 +147,33 @@ Endpunkt und Fallback liefern dieselbe Form:
 
 | Tabelle | Eine Zeile bedeutet |
 | --- | --- |
-| `semesters` | ein Semester mit Code und Reihenfolge |
-| `schedule_slots` | ein eindeutiges Zeitfenster der Klasse mmp25c2 |
+| `yearly_stats` | ein Jahr, Schweiz gesamt: Heiraten, Heiratsalter, Scheidungen, Ehedauer |
 | `etl_audit` | ein Prüfwert aus dem Transform |
 
 ## Was die Daten nicht sagen
 
-Der Stundenplan zeigt belegte Zeitfenster. Er misst weder Anwesenheit noch
-Vorbereitung, Selbststudium oder Projektarbeit. Auch ein eingetragener Raum
-beweist nicht, dass der Termin tatsächlich dort stattgefunden hat.
-
+Die Ehedauer zählt nur Ehen, die mit einer Scheidung enden. Ehen, die bis zum
+Tod halten, fehlen darin. Seit dem 1. Juli 2022 zählen auch gleichgeschlechtliche
+Ehen und umgewandelte eingetragene Partnerschaften mit. Die Jahreswerte gelten
+für die ganze Schweiz und sagen nichts über einzelne Paare, Regionen oder
+Gründe einer Scheidung.
 
 ## Dateien
 
 | Datei                        | Rolle |
 |------------------------------| --- |
-| `data/raw/*.csv`             | unveränderte Quelldateien |
-| `etl/extract.php`            | CSVs lesen und Roharray zurückgeben |
-| `etl/transform.php`          | filtern, bereinigen und normalisieren |
-| `etl/stundenplan.sql`        | drei MySQL-Tabellen anlegen |
+| `data/raw/ehen-scheidungen.csv` | Quelldatei mit BFS-Jahreswerten |
+| `etl/extract.php`            | CSV lesen und Roharray zurückgeben |
+| `etl/transform.php`          | prüfen, umwandeln und bereinigen |
+| `etl/ehen_scheidungen.sql`   | zwei MySQL-Tabellen anlegen |
 | `etl/load.php`               | Transform aufrufen und mit PDO laden |
 | `unload.php`                 | Datenbank auslesen und JSON liefern |
-| `data/schedule-summary.json` | gleicher Datenvertrag als Fallback |
-| `index.php`                  | kurze Story und drei Canvas-Elemente |
-| `script.js`                  | Endpunkt laden und Charts aktualisieren |
+| `data/story-summary.json`    | gleicher Datenvertrag als Fallback |
+| `index.php`                  | Story, Figuren und Canvas-Elemente |
+| `script.js`                  | Einstieg, lädt die Module in `js/` |
+| `js/*.js`                    | Daten, Zahlen, Diagramme, Navigation, Antwort |
 | `style.css`                  | responsives Erscheinungsbild |
 
-Die Seite verwendet Chart.js 4.5.1 über jsDelivr.
+Quelle: BFS, STAT-TAB px-x-0102020202_110 (Heiraten) und
+px-x-0102020203_110 (Scheidungen). Die Seite verwendet Chart.js 4.5.1 über
+jsDelivr.

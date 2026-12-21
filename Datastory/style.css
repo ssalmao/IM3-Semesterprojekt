@@ -15,40 +15,35 @@
 }
 
 :root {
-
-  /* Farben: Werte aus Figma «Storyline v2». Die Namen bleiben gleich,
-     weil script.js die Diagrammfarben über diese Namen holt. */
-  --red-dark: #800e13;   /* Umschlag, Kapitel «Heiraten», aktives Herz */
-  --pink-light: #f0dede; /* Brief, Lisa, Diagrammkarten */
-  --rose: #e38e94;       /* Diagramm Alter Erstheirat, Scheidungen */
-  --coral: #c94953;      /* Stephan, Scheidungen; etwas dunkler als Figma (#cc535c), damit weisse Schrift genug Kontrast hat */
-  --brown: #250902;      /* Zeitreise 1975, Balken Männer, Fliesstext auf hellem Grund */
+  --red-dark: #800e13;
+  --pink-light: #f0dede;
+  --rose: #e38e94;
+  --coral: #c94953;
+  --brown: #250902;
   --white: #ffffff;
-  --cream: #fbf5ec;      /* Crèmeweiss: helle Flächen, Papier von Zettel und Polaroid */
+  --cream: #fbf5ec;
 
   /* Orientierung (Pillen oben rechts) */
   --pill-bg: rgba(255, 255, 255, 0.85);
   --pill-shadow: 0 4px 12px rgba(38, 5, 5, 0.15);
 
   /* Schriften */
-  --font-text: "Montserrat", sans-serif;
-  --font-title: "MonteCarlo", sans-serif;
+  --font-text: 'Montserrat', sans-serif;
+  --font-title: 'MonteCarlo', sans-serif;
 
-  /* Textstile aus Figma («Story/...»). Die Grösse schrumpft auf kleinen
-     Bildschirmen mit clamp(min, bevorzugt, max); der Maximalwert ist der
-     Figma-Wert bei 1512 px Breite. */
-  --size-title: clamp(3.5rem, 7.3vw, 6.875rem);      /* Titel Schrift 110 */
-  --size-number: clamp(5rem, 11.9vw, 11.25rem);      /* Kennzahl 180 */
-  --size-statement: clamp(2.5rem, 5.8vw, 5.5rem);    /* Kernaussage 88 */
-  --size-subtitle: clamp(1.75rem, 2.9vw, 2.75rem);   /* Zwischentitel 44 */
-  --size-lead: clamp(1.25rem, 2.1vw, 2rem);          /* Lead 32 */
-  --size-body: clamp(1.1rem, 1.7vw, 1.625rem);       /* Fliesstext 26 */
-  --size-small: 1.125rem;                            /* Klein 18 */
-  --size-meta: 0.875rem;                             /* 14 px: Quellen, Achsen, Labels */
+  /* Die Grösse schrumpft auf kleinen Bildschirmen mit clamp(min, bevorzugt, max); der Maximalwert ist bei 1512 px Breite. */
+  --size-title: clamp(3.5rem, 7.3vw, 6.875rem); /* Titel Schrift 110 */
+  --size-number: clamp(5rem, 11.9vw, 11.25rem); /* Kennzahl 180 */
+  --size-statement: clamp(2.5rem, 5.8vw, 5.5rem); /* Kernaussage 88 */
+  --size-subtitle: clamp(1.75rem, 2.9vw, 2.75rem); /* Zwischentitel 44 */
+  --size-lead: clamp(1.25rem, 2.1vw, 2rem); /* Lead 32 */
+  --size-body: clamp(1.1rem, 1.7vw, 1.625rem); /* Fliesstext 26 */
+  --size-small: 1.125rem; /* Klein 18 */
+  --size-meta: 0.875rem; /* 14 px: Quellen, Achsen, Labels */
 
   /* Layout */
-  --shell: 85rem;        /* 1360 px: Inhaltsbreite wie im Figma (1512 px minus Ränder) */
-  --radius: 16px;        /* Ecken der Diagrammkarten */
+  --shell: 85rem;
+  --radius: 16px; /* Ecken der Diagrammkarten */
   --gap: clamp(1.5rem, 5vw, 3.5rem);
   /* Innenabstand oben/unten: richtet sich nach der Fensterhöhe, damit der
      Inhalt auch auf niedrigen Bildschirmen in einen Screen passt */
@@ -79,6 +74,7 @@ html {
 .statement,
 .method {
   scroll-snap-align: start;
+  scroll-snap-stop: always; /* auch bei schnellem Scrollen nur einen Abschnitt weiter */
 }
 
 /* Der Footer rastet am unteren Rand ein, damit man ihn erreicht */
@@ -86,7 +82,7 @@ html {
   scroll-snap-align: end;
 }
 
-/* Figma «Story/Titel Schrift 110» */
+/* Story/Titel Schrift */
 .chapter-title {
   font-family: var(--font-title);
   font-size: var(--size-title);
@@ -108,7 +104,7 @@ html {
   display: flex;
   align-items: center;
   gap: 12px;
-  opacity: 0;               /* ausgeblendet, solange kein Kapitel aktiv ist */
+  opacity: 0; /* ausgeblendet, solange kein Kapitel aktiv ist */
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
@@ -150,12 +146,16 @@ html {
 .orientierung-herzen img.ist-aktiv {
   width: 28px;
   height: 28px;
-  animation: herzschlag 0.7s ease;   /* schlägt einmal, wenn ein neues Kapitel beginnt */
+  animation: herzschlag 0.7s ease; /* schlägt einmal, wenn ein neues Kapitel beginnt */
 }
 
 @keyframes herzschlag {
-  30% { transform: scale(1.35); }
-  60% { transform: scale(0.95); }
+  30% {
+    transform: scale(1.35);
+  }
+  60% {
+    transform: scale(0.95);
+  }
 }
 
 /* Herzen sind Links: Klick springt zum Kapitel */
@@ -176,9 +176,18 @@ html {
 }
 
 @media (max-width: 700px) {
-  .orientierung { top: 12px; right: 12px; gap: 6px; }
-  .orientierung-label { display: none; }
-  .orientierung-herzen { gap: 6px; padding: 8px 12px; }
+  .orientierung {
+    top: 12px;
+    right: 12px;
+    gap: 6px;
+  }
+  .orientierung-label {
+    display: none;
+  }
+  .orientierung-herzen {
+    gap: 6px;
+    padding: 8px 12px;
+  }
 }
 
 /* Begrenzte Inhaltsbreite, zentriert */
@@ -200,17 +209,16 @@ html {
   display: grid;
   align-items: center;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100dvh; /* sichtbare Höhe, auch wenn die Adressleiste des Handys verschwindet */
 }
 
-
 /* --------------------------------------------------------------------------
-   Titel im Brief (Figma 0.2)
+   Titel im Brief
    -------------------------------------------------------------------------- */
 
 .story-title {
   font-family: var(--font-title);
-  font-size: var(--size-title);     /* Figma «Story/Titel Schrift 110» */
+  font-size: var(--size-title);
   font-weight: 400;
   line-height: 1;
 }
@@ -252,7 +260,7 @@ html {
 
 .chapter-text p {
   max-width: 34rem;
-  font-size: var(--size-body);      /* Figma «Story/Fliesstext 26» */
+  font-size: var(--size-body);
   line-height: 1.5;
 }
 
@@ -263,10 +271,10 @@ html {
 .chapter-text .note {
   padding-left: 1rem;
   border-left: 4px solid currentColor;
-  font-size: var(--size-small);     /* Figma «Story/Klein 18» */
+  font-size: var(--size-small);
 }
 
-/* Diagrammkarte: abgerundete hellrosa Fläche wie im Figma */
+/* Diagrammkarte: abgerundete hellrosa Fläche */
 .chart-card {
   min-width: 0;
   margin: 0;
@@ -298,10 +306,27 @@ html {
   font-size: 1rem;
 }
 
-.chart-legend li {
+/* Legenden-Knöpfe: wie Text aussehen, ausgeblendete Reihe blass */
+.legend-button {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.legend-button[aria-pressed='false'] {
+  opacity: 0.4;
+}
+
+.legend-button:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
 }
 
 .legend-dot {
@@ -310,8 +335,12 @@ html {
   border-radius: 50%;
 }
 
-.legend-men { background: var(--brown); }
-.legend-women { background: var(--coral); }
+.legend-men {
+  background: var(--brown);
+}
+.legend-women {
+  background: var(--coral);
+}
 
 /* «Jahre» über der y-Achse */
 .chart-unit {
@@ -330,7 +359,7 @@ html {
 .chart-box {
   position: relative;
   width: 100%;
-  height: clamp(15rem, 52svh, 31rem); /* Figma: rund 500 px */
+  height: clamp(15rem, 52svh, 31rem);
 }
 
 /* --------------------------------------------------------------------------
@@ -347,6 +376,8 @@ html {
 }
 
 .slider-count {
+  flex-shrink: 0; /* «2 / 2» nie umbrechen */
+  white-space: nowrap;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
@@ -425,7 +456,7 @@ html {
   color: var(--brown);
 }
 
-/* Auf hellem Grund sind Titel und Randnotiz dunkelrot (Figma 1.6 und 5.2) */
+/* Auf hellem Grund sind Titel und Randnotiz dunkelrot */
 .chapter-light .chapter-title,
 .chapter-rose .chapter-title,
 .chapter-light .note {
@@ -437,7 +468,7 @@ html {
   color: var(--white);
 }
 
-/* Im korallroten Kapitel ist die Karte im Figma weiss */
+/* Im korallroten Kapitel ist die Karte weiss */
 .chapter-coral .chart-card {
   background: var(--cream);
 }
@@ -472,7 +503,7 @@ html {
 .statement-zeit .statement-gross {
   margin: 0.5rem 0;
   font-family: var(--font-title);
-  font-size: var(--size-number);   /* Figma «Kennzahl 180» */
+  font-size: var(--size-number);
   font-weight: 400;
   line-height: 1;
   color: var(--rose);
@@ -500,7 +531,7 @@ html {
 }
 
 .achse {
-  --von: 0%;                      /* Startwerte; script.js überschreibt sie pro Zeile */
+  --von: 0%; /* Startwerte; script.js überschreibt sie pro Zeile */
   --bis: 0%;
   position: relative;
   height: 2px;
@@ -538,7 +569,7 @@ html {
 }
 
 .achse-punkt::before {
-  content: "";
+  content: '';
   width: 16px;
   height: 16px;
   margin-bottom: 0.4rem;
@@ -548,9 +579,9 @@ html {
 
 .achse-damals {
   left: var(--von);
-  padding-top: 2.4rem;            /* Text unter dem Punkt */
+  padding-top: 2.4rem; /* Text unter dem Punkt */
   translate: -50% -1.4rem;
-  color: var(--pink-light);       /* damals etwas zurückhaltender als heute */
+  color: var(--pink-light); /* damals etwas zurückhaltender als heute */
 }
 
 .achse-heute {
@@ -593,7 +624,7 @@ html {
 }
 
 /* --------------------------------------------------------------------------
-   Umschlag und Brief (Figma 0.1 und 0.2)
+   Umschlag und Brief
    -------------------------------------------------------------------------- */
 
 .cover {
@@ -634,7 +665,9 @@ html {
 }
 
 @keyframes schweben {
-  50% { transform: translateY(-12px); }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 .umschlag-zu:focus-visible {
@@ -719,7 +752,7 @@ html {
   height: 100%;
 }
 
-/* Position des Zettels im Umschlag (aus Figma: 124/145 px bei 792 px Breite) */
+/* Position des Zettels im Umschlag  */
 .zettel-im-umschlag {
   position: absolute;
   left: 15.7%;
@@ -800,7 +833,7 @@ button.zettel-option:focus-visible {
   border-radius: 4px;
 }
 
-/* Kästchen; angekreuzt mit dem Häkchen aus Figma (img/haken.svg) */
+/* Kästchen; angekreuzt mit dem Häkchen */
 .kaestchen {
   position: relative;
   flex: none;
@@ -811,13 +844,13 @@ button.zettel-option:focus-visible {
 }
 
 .kaestchen.ist-angekreuzt::after {
-  content: "";
+  content: '';
   position: absolute;
   left: -0.15em;
   top: -0.42em;
   width: 1.45em;
   height: 1.33em;
-  background: url("img/haken.svg") center / contain no-repeat;
+  background: url('img/haken.svg') center / contain no-repeat;
 }
 
 /* 2.1 Die Frage */
@@ -894,14 +927,14 @@ button.zettel-option:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Szenen mit Figuren (Figma 1.1 bis 1.8, 3.1, 4.1, 5.1)
+   Szenen mit Figuren
    Text und Figur nebeneinander; die Figuren stehen auf der unteren Kante.
    -------------------------------------------------------------------------- */
 
 .scene {
-  padding-bottom: 0;        /* Figuren stehen ganz unten */
-  align-items: stretch;     /* Inhalt füllt die ganze Höhe */
-  overflow: hidden;         /* einfliegende Figuren erzeugen keinen Scrollbalken */
+  padding-bottom: 0; /* Figuren stehen ganz unten */
+  align-items: stretch; /* Inhalt füllt die ganze Höhe */
+  overflow: hidden; /* einfliegende Figuren erzeugen keinen Scrollbalken */
 }
 
 /* Zwei Spalten: Text | Figur (oder umgekehrt, je nach Reihenfolge im HTML) */
@@ -912,7 +945,7 @@ button.zettel-option:focus-visible {
   align-items: end;
 }
 
-/* Drei Spalten: Figur | Text | Figur (Figma 1.3 und 5.1) */
+/* Drei Spalten: Figur | Text | Figur */
 .scene-grid-3 {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
 }
@@ -932,10 +965,14 @@ button.zettel-option:focus-visible {
 }
 
 /* 1.8: Text exakt in der Höhenmitte (ohne Abstände oben/unten am ersten/letzten Absatz) */
-.scene-text-mitte > :first-child { margin-top: 0; }
-.scene-text-mitte > :last-child { margin-bottom: 0; }
+.scene-text-mitte > :first-child {
+  margin-top: 0;
+}
+.scene-text-mitte > :last-child {
+  margin-bottom: 0;
+}
 
-/* Normaler Absatz in Szenen: Figma «Story/Fliesstext 26» */
+/* Normaler Absatz in Szenen */
 .scene-text > p:not([class]) {
   font-size: var(--size-body);
   line-height: 1.5;
@@ -963,22 +1000,21 @@ button.zettel-option:focus-visible {
   height: min(65svh, 700px);
 }
 
-/* Textstile aus Figma */
 .lead {
-  font-size: var(--size-lead);      /* Story/Lead 32 */
+  font-size: var(--size-lead);
   line-height: 1.4;
 }
 
 .subtitle {
   margin: 0 0 1.5rem;
-  font-size: var(--size-subtitle);  /* Story/Zwischentitel 44 */
+  font-size: var(--size-subtitle);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .statement-text {
   margin: 0;
-  font-size: var(--size-statement); /* Story/Kernaussage 88 */
+  font-size: var(--size-statement);
   font-weight: 700;
   line-height: 1.1;
   color: var(--red-dark);
@@ -1002,7 +1038,7 @@ button.zettel-option:focus-visible {
 
 .kennzahl strong {
   display: block;
-  font-size: var(--size-number);    /* Story/Kennzahl 180 */
+  font-size: var(--size-number);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -1050,7 +1086,7 @@ button.zettel-option:focus-visible {
 
 /* Klebestreifen oben */
 .polaroid::before {
-  content: "";
+  content: '';
   position: absolute;
   top: -20px;
   left: 50%;
@@ -1097,7 +1133,7 @@ button.zettel-option:focus-visible {
 }
 
 .polaroid-photo::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background:
@@ -1143,19 +1179,21 @@ button.zettel-option:focus-visible {
 
 .method {
   padding-block: var(--section-space);
-  background: var(--cream);       /* crèmeweiss: hebt sich von 6.1 (hellrosa) und dem Footer ab */
-  color: var(--red-dark);
+  /* Farben kommen von .chapter-coral im HTML */
 }
 
 .method .chapter-title {
   margin: 0 0 3rem;
 }
 
-/* Drei Spalten mit Überschrift in Grossbuchstaben (Figma 7.1) */
-.method-grid {
+/* Raster mit drei gleich breiten Spalten, überall einsetzbar (Methode, Footer).
+   Gleiche Spalten sorgen dafür, dass die Abschnitte genau untereinander stehen.
+   Auf dem Handy einspaltig (siehe Media Query unten). */
+.grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 64px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 64px;
+  align-items: start;
 }
 
 .method-label {
@@ -1168,7 +1206,7 @@ button.zettel-option:focus-visible {
 
 .method-grid p:not(.method-label) {
   margin: 0;
-  font-size: var(--size-body);      /* Figma «Story/Fliesstext 26» */
+  font-size: var(--size-body);
   line-height: 1.5;
 }
 
@@ -1211,15 +1249,10 @@ button.zettel-option:focus-visible {
   font-size: var(--size-meta);
 }
 
-.footer-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem 3rem;
-  align-items: start;
-}
-
 @media (max-width: 800px) {
-  .footer-inner { grid-template-columns: 1fr; }
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1284,10 +1317,6 @@ button.zettel-option:focus-visible {
     order: -1;
   }
 
-  .method-grid {
-    grid-template-columns: 1fr;
-  }
-
   /* Diagramm und Text stehen untereinander und teilen sich den Screen */
   .chart-box {
     height: clamp(14rem, 40svh, 20rem);
@@ -1304,7 +1333,9 @@ button.zettel-option:focus-visible {
 .reveal > .shell > * {
   opacity: 0;
   translate: 0 2.5rem;
-  transition: opacity 0.8s ease, translate 0.8s ease;
+  transition:
+    opacity 0.8s ease,
+    translate 0.8s ease;
 }
 
 /* Abschnitt im Bild: Elemente gleiten an ihren Platz */
@@ -1322,7 +1353,7 @@ button.zettel-option:focus-visible {
   transition-delay: 0.4s;
 }
 
-/* Figuren gleiten von der Seite ins Bild (Figma 1.1 bis 1.3) */
+/* Figuren gleiten von der Seite ins Bild */
 .reveal > .shell > .from-left {
   translate: -40vw 0;
   transition-duration: 1.2s;
@@ -1333,7 +1364,7 @@ button.zettel-option:focus-visible {
   transition-duration: 1.2s;
 }
 
-/* Figuren rücken auseinander (Figma 5.1): starten näher an der Mitte */
+/* Figuren rücken auseinander: starten näher an der Mitte */
 .reveal > .shell > .move-left {
   translate: 12vw 0;
   transition-duration: 1.6s;
@@ -1353,11 +1384,14 @@ button.zettel-option:focus-visible {
   translate: none;
 }
 
-/* Polaroid fällt gedreht ins Bild, Farben verblassen zu Retro (Figma 1.5) */
+/* Polaroid fällt ins Bild, Farben verblassen zu Retro */
 .reveal > .shell > .polaroid {
   translate: 0 -6rem;
   rotate: -8deg;
-  transition: opacity 0.8s ease, translate 1s ease, rotate 1s ease;
+  transition:
+    opacity 0.8s ease,
+    translate 1s ease,
+    rotate 1s ease;
 }
 
 .reveal.is-visible > .shell > .polaroid {
@@ -1390,7 +1424,329 @@ button.zettel-option:focus-visible {
   }
 }
 
-/* 5.1: Hinweis unter der Kernaussage in Dunkelrot (wie im Figma) */
+/* 5.1: Hinweis unter der Kernaussage in Dunkelrot */
 .chapter-pink .source-line {
   color: var(--red-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Leitfrage im Brief (0.2) und Fazit (6.0)
+   -------------------------------------------------------------------------- */
+
+.story-leitfrage {
+  margin: 0 auto;
+  max-width: 30ch;
+  text-wrap: balance; /* Zeilen gleich lang, kein einzelnes Wort allein */
+  font-size: var(--size-subtitle);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--red-dark);
+}
+
+.fazit {
+  padding-block: var(--section-space);
+}
+
+.fazit-frage {
+  margin: 0;
+  font-size: var(--size-lead);
+  font-weight: 700;
+  color: var(--rose);
+}
+
+.fazit-zahlen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  margin: clamp(1.5rem, 5vh, 3rem) 0;
+}
+
+.fazit-zahl strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: var(--size-statement);
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fazit-zahl > span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--size-small);
+  font-weight: 700;
+  color: var(--rose);
+}
+
+.fazit-text {
+  max-width: 60ch;
+  font-size: var(--size-body);
+  line-height: 1.5;
+}
+
+/* Quellen-Links in Randnotizen: Farbe des Texts, unterstrichen */
+.note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .fazit-zahlen {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Quelle in der Antwortkarte «Nein»: klein wie alle Quellenzeilen */
+.answer-card .source-line {
+  margin-top: 1rem;
+  font-size: var(--size-meta);
+}
+
+/* --------------------------------------------------------------------------
+   Handy-Optimierung (Abschnitt 17)
+   -------------------------------------------------------------------------- */
+
+/* Markierungen als Liste unter dem Diagramm: nur auf Geräten ohne Hover
+   (Handy, Tablet). Am Computer zeigt das Diagramm die Texte beim Hover. */
+.marker-liste {
+  display: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--size-meta);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--red-dark);
+}
+
+.marker-liste li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.marker-liste li + li {
+  margin-top: 0.25rem;
+}
+
+/* Punkt wie im Diagramm: Koralle mit weissem Rand */
+.marker-liste li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: var(--coral);
+  box-sizing: border-box;
+}
+
+@media (hover: none) {
+  .marker-liste {
+    display: block;
+  }
+}
+
+@media (max-width: 800px) {
+  /* Slider: Diagramm über die ganze Breite, Pfeile darunter */
+  .slider-body {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'fenster fenster'
+      'zurueck weiter';
+    row-gap: 0.75rem;
+  }
+
+  .slider-window {
+    grid-area: fenster;
+  }
+  .slider-prev {
+    grid-area: zurueck;
+    justify-self: start;
+  }
+  .slider-next {
+    grid-area: weiter;
+    justify-self: end;
+  }
+
+  /* Szenen: Text oben, Figur darunter in fester, gut sichtbarer Grösse.
+     Ist der Text lang, wird der Abschnitt höher als der Bildschirm,
+     statt dass die Figur schrumpft. */
+  .scene .scene-grid {
+    min-height: calc(100dvh - var(--section-space)); /* Abschnitt minus Abstand oben */
+    grid-template-rows: auto 1fr;
+    row-gap: 1rem;
+  }
+
+  .scene .character,
+  .scene .figure-small {
+    height: 55svh;
+    align-self: end;
+  }
+
+  /* Zwei Figuren nebeneinander (1.3 und 5.1): schmaler, darum etwas weniger hoch */
+  .scene-grid-3 .character,
+  .scene-grid-3 .figure-small,
+  .half-figure {
+    height: 45svh;
+    align-self: end;
+  }
+
+  .scene-grid .scene-text {
+    padding-top: 4.5rem; /* Platz für die Herz-Leiste oben */
+    padding-bottom: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Einstieg (Abschnitt 20): Titel auf dem Umschlag (0.1), Leitfrage im Brief (0.2)
+   -------------------------------------------------------------------------- */
+
+.cover .story-title {
+  margin: 0;
+  color: var(--white);
+}
+
+.cover .story-subtitle {
+  margin-top: 0.75rem;
+  color: var(--pink-light);
+}
+
+.cover .umschlag-zu {
+  margin-top: clamp(1.5rem, 5vh, 3rem);
+}
+
+.cover .umschlag-zu svg {
+  max-height: 40svh;
+}
+
+/* «Für dich.» ist jetzt die Widmung unter dem Umschlag, nicht mehr der Titel */
+.cover .cover-title {
+  font-size: var(--size-subtitle);
+}
+
+.cover .cover-hint {
+  margin-top: 1.5rem;
+  font-size: var(--size-small);
+}
+
+/* --------------------------------------------------------------------------
+   6.2 · Dein Zeitraum (Filter from/to von unload.php)
+   -------------------------------------------------------------------------- */
+
+.zeitraum-intro {
+  max-width: 50ch;
+  margin: 0 0 1rem;
+  font-size: var(--size-body);
+  line-height: 1.5;
+}
+
+/* Zwei Auswahllisten nebeneinander */
+.zeitraum-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-bottom: clamp(1.25rem, 3vh, 2rem);
+}
+
+.zeitraum-feld {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--size-small);
+  font-weight: 700;
+  color: var(--red-dark);
+}
+
+.zeitraum-feld select {
+  padding: 0.5rem 2.25rem 0.5rem 1rem;
+  border: 2px solid var(--red-dark);
+  border-radius: 999px;
+  /* eigener Pfeil, damit die Liste in allen Browsern gleich aussieht */
+  background: var(--white)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23800e13' stroke-width='2'/%3E%3C/svg%3E")
+    no-repeat right 0.9rem center / 0.75rem;
+  color: var(--red-dark);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  appearance: none;
+  cursor: pointer;
+}
+
+.zeitraum-feld select:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Kacheln links, Diagramm rechts */
+.zeitraum-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+}
+
+.zeitraum-zahlen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.zeitraum-kachel {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--pink-light);
+  color: var(--red-dark);
+}
+
+/* Paare nebeneinander: Heiraten | Scheidungen, Alter Frauen | Männer.
+   Die letzte Kachel (Ehedauer) über die ganze Breite */
+.zeitraum-kachel:last-child {
+  grid-column: 1 / -1;
+}
+
+.zeitraum-kachel p {
+  margin: 0;
+}
+
+.zeitraum-label {
+  font-size: var(--size-meta);
+  font-weight: 700;
+}
+
+.zeitraum-kachel .zeitraum-werte {
+  margin-top: 0.25rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brown);
+}
+
+.zeitraum-veraenderung {
+  font-size: var(--size-small);
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.zeitraum-chart-box {
+  height: clamp(14rem, 30svh, 20rem);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-zeitraum-heiraten {
+  background: var(--red-dark);
+}
+.legend-zeitraum-scheidungen {
+  background: var(--coral);
+}
+
+@media (max-width: 800px) {
+  .zeitraum-grid {
+    grid-template-columns: 1fr;
+  }
 }
