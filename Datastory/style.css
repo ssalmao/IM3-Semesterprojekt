@@ -1048,94 +1048,13 @@ button.zettel-option:focus-visible {
   color: var(--rose);
 }
 
-/* Polaroid (1.5): helles Papier, leicht gedreht, mit Klebestreifen */
-.polaroid {
-  position: relative;
-  justify-self: center;
-  width: min(500px, 100%);
-  margin: 0;
-  padding: 30px 30px 0;
-  border-radius: 6px;
-  background: var(--cream);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-  rotate: 4deg;
-}
-
-/* Klebestreifen oben */
-.polaroid::before {
-  content: '';
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  width: 150px;
-  height: 40px;
-  translate: -50% 0;
-  rotate: -10deg;
-  background: rgba(243, 230, 200, 0.75);
-}
-
-.polaroid-photo {
-  position: relative;
-  overflow: hidden;
-}
-
-.polaroid-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 440 / 470;
-  object-fit: cover;
-  filter: saturate(1.4); /* verblasst beim Einblenden zu Retro (siehe unten) */
-  transition: filter 2.5s ease 0.8s;
-}
-
-/* Vergilbung und dunkle Ränder (Vignette) über dem Foto */
-/* stephan_lisa_retro.svg ist im SVG bereits um 4° gedreht.
-   Das Polaroid dreht sich selbst, darum hier um -4° zurückdrehen
-   und so verschieben, dass das Foto genau den Rahmen füllt. */
-.polaroid-photo img.retro {
-  position: absolute;
-  top: 0;
-  left: calc(-32.7855 / 440 * 100%);
-  width: calc(472 / 440 * 100%);
-  max-width: none;
-  height: auto;
-  aspect-ratio: 472 / 500;
-  object-fit: fill;
-  transform-origin: calc(32.7855 / 472 * 100%) 0;
-  rotate: -4deg;
-  scale: 1.01;
-}
-
-.polaroid-photo:has(img.retro) {
-  aspect-ratio: 440 / 470;
-}
-
-.polaroid-photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at center, rgba(51, 26, 5, 0) 55%, rgba(51, 26, 5, 0.45) 100%),
-    rgba(201, 138, 61, 0.1);
-  mix-blend-mode: multiply;
-}
-
-.polaroid figcaption {
-  padding: 12px 0 20px;
-  font-family: var(--font-title);
-  font-size: var(--size-subtitle);
-  text-align: center;
-  color: var(--brown);
-}
-
 /* Polaroid als fertige Grafik (Rahmen und Klebestreifen sind im Bild):
    kein gezeichneter Rahmen, die Beschriftung steht im weissen Streifen unten */
 .polaroid-bild {
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
+  position: relative;
+  justify-self: center;
+  width: min(450px, 100%, 58svh);
+  margin: 0;
 }
 
 .polaroid-bild::before {
@@ -1151,11 +1070,14 @@ button.zettel-option:focus-visible {
 
 .polaroid-bild figcaption {
   position: absolute;
-  inset: 81% 8% 3%;
+  inset: 83% 8% 3%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  font-family: var(--font-title);
+  font-size: var(--size-subtitle);
+  color: var(--brown);
+  rotate: -2.7deg;
 }
 
 /* Halbe Figuren (5.1): zeigt nur die linke bzw. rechte Hälfte von

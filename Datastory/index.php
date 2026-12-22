@@ -22,7 +22,7 @@
           content="Heiraten wir heute seltener und halten unsere Ehen dafür länger? Eine Datastory mit BFS-Daten von 1975 bis 2025.">
 
     <!-- Einbindung vom CSS Style Sheet einbinden -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 
     <!-- Chart.js zuerst, weil script.js direkt auf das Objekt Chart zugreift -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
@@ -165,7 +165,7 @@
                     Männer <span id="age-men-first">–</span> Jahre
                 </p>
             </div>
-            <figure class="polaroid polaroid-bild">
+            <figure class="polaroid-bild">
                 <img src="img/characters/polaroid-1975.webp" alt="Polaroid von Lisa und Stephan in Kleidern der 1970er-Jahre" width="1016" height="1199">
                 <figcaption>Lisa und Stephan, 1975</figcaption>
             </figure>
