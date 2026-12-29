@@ -28,9 +28,7 @@ if (!is_file($configPath)) {
 // Stellt $dsn, $username, $password und $options bereit (optional $etlKey)
 require $configPath;
 
-// Schutz: Ist in config.php ein $etlKey gesetzt, läuft der Load im Browser nur
-// mit diesem Schlüssel (load.php?key=...). Der Cronjob auf dem Server ruft das
-// Script direkt mit PHP auf (CLI) und braucht keinen Schlüssel.
+// Schutz:$etlKey gesetzt
 if (PHP_SAPI !== 'cli' && isset($etlKey) && !hash_equals((string) $etlKey, (string) ($_GET['key'] ?? ''))) {
     http_response_code(403);
     exit("Kein Zugriff.\n");
@@ -73,7 +71,7 @@ try {
              :divorces_total, :divorces_per_1000, :avg_duration)'
     );
 
-    // Eine Zeile pro Jahr schreiben (Schlüssel entsprechen den Platzhaltern)
+    // Eine Zeile pro Jahr schreiben
     foreach ($rows as $row) {
         $insertYear->execute($row);
     }

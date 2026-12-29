@@ -41,7 +41,7 @@ $audit = [
     'output_rows'            => 0,
 ];
 
-// Ergebnis, Jahr als Schlüssel (dient auch zur Dublettenprüfung)
+// Ergebnis, Jahr als Schlüssel (dient auch zur Duplikatenprüfung)
 $rowsByYear = [];
 
 foreach ($rawRows as $row) {
@@ -76,7 +76,7 @@ foreach ($rawRows as $row) {
         continue;
     }
 
-    // Jahr schon vorhanden: erste Zeile behalten, Dublette zählen
+    // Jahr schon vorhanden: erste Zeile behalten, Duplikate zählen
     if (isset($rowsByYear[$clean['year']])) {
         $audit['duplicate_rows_removed']++;
         continue;
