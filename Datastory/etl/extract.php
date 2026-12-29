@@ -173,13 +173,19 @@ try {
 
         $merged = ['year' => (string) $year] + array_merge(...array_map(fn(array $t): array => $t[$year], $tables));
 
-        // Spalten in fester Reihenfolge
-        $rawRows[] = array_merge(array_flip(COLUMNS), $merged);
+        // Spalten in fester Reihenfolge; fehlende Werte bleiben null und
+        // werden von transform.php als ungültig verworfen
+        $rawRows[] = array_merge(array_fill_keys(COLUMNS, null), $merged);
     }
 
     // Jahre ab START_YEAR, die nur in einer Tabelle vorkommen
     $allYears = array_unique(array_merge(...array_map('array_keys', $tables)));
     $skippedRows = count(array_filter($allYears, fn($y): bool => (int) $y >= START_YEAR)) - count($rawRows);
+
+    // Leere Antwort: abbrechen, bevor die lokale CSV überschrieben wird
+    if ($rawRows === []) {
+        throw new RuntimeException('BFS-API lieferte keine Daten');
+    }
 
     // 3. Lokale Kopie aktualisieren
     writeLocalCsv(LOCAL_CSV, $rawRows);

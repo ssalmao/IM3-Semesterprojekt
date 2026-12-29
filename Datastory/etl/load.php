@@ -11,6 +11,9 @@
 
 declare(strict_types=1);
 
+// Mindestanzahl Jahre (ab 1975 sind es über 50), sonst wird nichts gelöscht
+const MIN_YEARS = 50;
+
 // Ausgabe als Klartext (Admin-Werkzeug, keine Webseite)
 header('Content-Type: text/plain; charset=utf-8');
 
@@ -37,6 +40,12 @@ if (PHP_SAPI !== 'cli' && isset($etlKey) && !hash_equals((string) $etlKey, (stri
 $result = include __DIR__ . '/transform.php';
 $rows = $result['data'];
 $audit = $result['audit'];
+
+// Schutz: Bei zu wenigen Daten abbrechen, bevor die alten gelöscht werden
+if (count($rows) < MIN_YEARS) {
+    http_response_code(500);
+    exit('Nur ' . count($rows) . " Jahre erhalten. Die Datenbank bleibt unverändert.\n");
+}
 
 echo 'Der Transform liefert ' . count($rows) . " Jahre.\n\n";
 
