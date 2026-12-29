@@ -133,7 +133,7 @@ Schnitt bei der ersten Heirat sind.
 - **Werkzeuge:** PhpStorm, GitHub und GitHub Desktop, Hostpoint
   (Webhosting, MySQL, phpMyAdmin), Figma.
 - **Kursunterlagen:** Unterlagen und Beispiele aus IM3 (FHGR).
-- **KI-Werkzeuge:** Claude (Anthropic) Backend: Unterstützung beim Schreiben und Überarbeiten des PHP-Codes und Testen von
+- **KI-Werkzeuge:** Claude (Anthropic) Backend: Unterstützung beim Schreiben und Überarbeiten des PHP-Codes, Testen von
     Fehlerfällen. Frontend: für Fehlersuche, Git-Fragen, Aufräumen
   des CSS, Überblend- und Herzeffekte sowie Textentwürfe.
 
