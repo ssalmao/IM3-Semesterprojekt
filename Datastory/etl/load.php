@@ -28,7 +28,7 @@ if (!is_file($configPath)) {
 // Stellt $dsn, $username, $password und $options bereit (optional $etlKey)
 require $configPath;
 
-// Schutz:$etlKey gesetzt
+// Schutz: Im Browser läuft der Load nur mit load.php?key=... (Cronjob braucht keinen Schlüssel)
 if (PHP_SAPI !== 'cli' && isset($etlKey) && !hash_equals((string) $etlKey, (string) ($_GET['key'] ?? ''))) {
     http_response_code(403);
     exit("Kein Zugriff.\n");
