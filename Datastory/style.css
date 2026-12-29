@@ -1,7 +1,7 @@
 /* Fonts */
 @font-face {
   font-family: 'MonteCarlo';
-  src: url('fonts/MonteCarlo-Regular.woff') format('woff');
+  src: url('fonts/MonteCarlo-Regular.woff2') format('woff2');
   font-style: normal;
   font-weight: 300;
   font-display: swap;
@@ -875,6 +875,7 @@ button.zettel-option:focus-visible {
   font-size: var(--size-lead);
   font-weight: 700;
   color: var(--red-dark);
+  margin-top: 0;
 }
 
 .answer-label .kaestchen {
@@ -970,10 +971,11 @@ button.zettel-option:focus-visible {
   object-position: center bottom;
 }
 
-/* Die neuen Grafiken (WebP) sind ohne Rand zugeschnitten. Damit sie nicht am
-   Boden kleben, stehen sie etwas über der Unterkante, gleich hoch wie die
-   SVG-Figuren (z. B. Brautpaar), die diesen Abstand im Bild selbst haben. */
-.scene .character[src$='.webp'] {
+/* Die zugeschnittenen WebP-Figuren (Velo, Notizbuch, Umarmung, Brief, Antrag)
+   stehen etwas über der Unterkante. Ausgenommen sind Stephan und Lisa in 1.3
+   (bis zur Hüfte gezeichnet, stossen unten an) und die Paare, die den Abstand
+   schon im Bild haben. */
+.scene .character[src$='.webp']:not([src*='verliebt']):not([src*='-paar']):not([src*='hochzeit']) {
   margin-bottom: 5svh;
 }
 

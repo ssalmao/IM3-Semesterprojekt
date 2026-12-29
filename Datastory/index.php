@@ -21,8 +21,12 @@
     <meta name="description"
           content="Heiraten wir heute seltener und halten unsere Ehen dafür länger? Eine Datastory mit BFS-Daten von 1975 bis 2025.">
 
+    <!-- Schriften früh laden, damit die Ersatzschrift kaum sichtbar ist -->
+    <link rel="preload" href="fonts/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/MonteCarlo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
     <!-- Einbindung vom CSS Style Sheet einbinden -->
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css">
 
     <!-- Chart.js zuerst, weil script.js direkt auf das Objekt Chart zugreift -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
@@ -113,7 +117,7 @@
     <!-- 1.3 · Sie lernen sich kennen (hellrosa): beide gleiten aufeinander zu -->
     <section class="chapter scene chapter-pink" data-kapitel="1" id="es-funkt">
         <div class="shell scene-grid scene-grid-3">
-            <img class="character from-left" src="img/enamoured_stephan.svg" alt="Illustration von Stephan">
+            <img class="character from-left" src="img/characters/verliebter-stephan.webp" alt="Illustration von Stephan">
             <div class="scene-text scene-text-center">
                 <p class="lead">
                     Lisa ist wie so oft zu spät und rennt um die Ecke, direkt in Stephan,
@@ -122,7 +126,7 @@
                 </p>
                 <p class="chapter-title">Und es funkt.</p>
             </div>
-            <img class="character figure-right figure-small from-right" src="img/enamoured_lisa.svg" alt="Illustration von Lisa">
+            <img class="character figure-right figure-small from-right" src="img/characters/verliebte-lisa.webp" alt="Illustration von Lisa">
         </div>
     </section>
 
@@ -270,14 +274,14 @@
             <h2 class="chapter-title">Deine Antwort</h2>
             <div class="answer-cards">
                 <article class="answer-card" data-antwort="ja">
-                    <p class="answer-label"><span class="kaestchen ist-angekreuzt"></span>Ja</p>
+                    <h3 class="answer-label"><span class="kaestchen ist-angekreuzt"></span>Ja</h3>
                     <p>
                         Ja? Dann bist du in guter Gesellschaft: Seit <span class="first-year">–</span> haben
                         in der Schweiz rund <span id="total-marriages-mio">–</span> Millionen Paare geheiratet.
                     </p>
                 </article>
                 <article class="answer-card" data-antwort="nein">
-                    <p class="answer-label"><span class="kaestchen ist-angekreuzt"></span>Nein</p>
+                    <h3 class="answer-label"><span class="kaestchen ist-angekreuzt"></span>Nein</h3>
                     <p>
                         Nein? Verständlich. Von 10 Ehen werden heute rund 4 geschieden.
                         1975 waren es erst 2.
@@ -286,7 +290,7 @@
                     <p class="source-line">BFS, zusammengefasste Scheidungsziffer: 2025 39,1&nbsp;%, 1975 20,9&nbsp;%</p>
                 </article>
                 <article class="answer-card" data-antwort="vielleicht">
-                    <p class="answer-label"><span class="kaestchen ist-angekreuzt"></span>Vielleicht</p>
+                    <h3 class="answer-label"><span class="kaestchen ist-angekreuzt"></span>Vielleicht</h3>
                     <p>
                         Vielleicht? Damit liegst du im Trend: Pro 1000 Menschen wird heute fast ein Drittel
                         weniger geheiratet als <span class="first-year">–</span>.
@@ -358,7 +362,7 @@
                 </p>
                 <p class="lead">Stephan und Lisa sind eines davon.</p>
             </div>
-            <img class="character figure-right" src="img/married_couple.svg" alt="Illustration von Stephan und Lisa als Brautpaar">
+            <img class="character figure-right" src="img/characters/hochzeit.webp" alt="Illustration von Stephan und Lisa als Brautpaar">
         </div>
     </section>
 
@@ -370,14 +374,14 @@
                 <p class="subtitle">Nicht jeder Tag ist ein Hochzeitstag.</p>
                 <p>
                     Auch bei Stephan und Lisa kommt der Alltag. Lisa plant die Ferien minutengenau,
-                    Stephan putzt lieber sein Fahrrad. Aus kleinen Reibereien wird Streit.
+                    Stephan putzt lieber sein Velo. Aus kleinen Reibereien wird Streit.
                 </p>
                 <p>
                     Manche Paare finden wieder zueinander, andere lassen sich scheiden.
                     Wie oft passiert das in der Schweiz?
                 </p>
             </div>
-            <img class="character figure-right" src="img/arguing_couple.svg" alt="Illustration von Stephan und Lisa im Streit">
+            <img class="character figure-right" src="img/characters/streitendes-paar.webp" alt="Illustration von Stephan und Lisa im Streit">
         </div>
     </section>
 
@@ -434,12 +438,11 @@
     </section>
 
     <!-- 5.1 · Wenn sie sich trennen würden (hellrosa): Figuren rücken auseinander.
-         Beide Figuren stammen aus demselben Bild (divorced_couple.svg),
          je die linke bzw. rechte Hälfte wird gezeigt. -->
     <section class="chapter scene chapter-pink" data-kapitel="5">
         <div class="shell scene-grid scene-grid-3">
             <div class="half-figure half-left move-left">
-                <img src="img/divorced_couple.svg" alt="Illustration von Stephan, mit verschränkten Armen">
+                <img src="img/characters/geschiedenes-paar.webp" alt="Illustration von Stephan, mit verschränkten Armen">
             </div>
             <div class="scene-text scene-text-center">
                 <p class="lead">Wenn Stephan und Lisa sich trennen würden, dann im Schnitt nach</p>
@@ -451,7 +454,7 @@
                 <p class="source-line">Durchschnitt aller Ehen, die mit einer Scheidung enden. Ehen, die bis zum Tod halten, sind nicht mitgezählt.</p>
             </div>
             <div class="half-figure half-right move-right">
-                <img src="img/divorced_couple.svg" alt="Illustration von Lisa, mit verschränkten Armen">
+                <img src="img/characters/geschiedenes-paar.webp" alt="Illustration von Lisa, mit verschränkten Armen">
             </div>
         </div>
     </section>

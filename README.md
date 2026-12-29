@@ -129,7 +129,6 @@ Schnitt bei der ersten Heirat sind.
   jsDelivr.
 - **Schriften:** MonteCarlo und Montserrat (Google Fonts, SIL Open Font
   License), lokal im Ordner `Datastory/fonts/`.
-- **Studie zur Ehedauer:** Wolfinger, Institute for Family Studies (2015).
 - **Werkzeuge:** PhpStorm, GitHub und GitHub Desktop, Hostpoint
   (Webhosting, MySQL, phpMyAdmin), Figma.
 - **Kursunterlagen:** Unterlagen und Beispiele aus IM3 (FHGR).
